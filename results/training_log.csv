@@ -1,0 +1,4 @@
+run,accuracy,time
+baseline,0.01,2026-12-25 18:15
+train4k_seed42,0.8467,2026-12-25 18:45
+full_seed42,0.92,2026-12-25 20:01

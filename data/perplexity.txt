@@ -1,0 +1,1500 @@
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Hello I changed my mind and really need a refund on one of things I bought recently. Can you please cancel the transaction and get my money back. Please it's urgent.
+Intent: request refund
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The app will not let me into my account.
+Intent: unable to verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: And what about the Card's PIN?
+Intent: get physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I open a bank account for my newborn baby?
+Intent: age limit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Tell me if there are any top-up limits?
+Intent: top up limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you top-up a card with a cheque?
+Intent: top up by cash or cheque
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I unblock my pin after entering it wrong too many times?
+Intent: pin blocked
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I tired to move my money, but my transfer was declined.
+Intent: declined transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: how to activate card?
+Intent: activate my card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need to reset my passcode. How do I do it?
+Intent: passcode forgotten
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I think my top-up was cancelled.
+Intent: top up reverted
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I resolve a problem where my card won't go through at all?
+Intent: card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Are there charges for receiving a SEPA transfer?
+Intent: top up by bank transfer charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where can the card be used?
+Intent: card acceptance
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Hey, my card was declined at an ATM in the city centre theatre. My account says the transaction is pending, though. I didn't get the money, though, so what does that mean?
+Intent: pending cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What fee is included if I top up by card?
+Intent: top up by card charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the point of an identity check?
+Intent: why verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you support all cards and currencies?
+Intent: supported cards and currencies
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I want to get a disposable virtual card.
+Intent: get disposable virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Somehow I am missing my card.  What should I do?
+Intent: lost or stolen card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the reason for this fee I got after a simple cash withdrawal?
+Intent: cash withdrawal charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I don't think I made this charge on my debit statement.
+Intent: direct debit payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why were there additional charges when transferring?
+Intent: transfer fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why did I get charged for something I bought online? Even though it was international, I thought it would be covered.
+Intent: transfer fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The withdrawal was declined I am unsure as to why this happened?
+Intent: declined cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need to order a  new card, mine is about to expire and I need to know how much it will cost and how long until I receive it.
+Intent: card about to expire
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I cannot make transactions with my virtual card.
+Intent: virtual card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I asked for 100 but only got 20.
+Intent: wrong amount of cash received
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I purchase extra non-virtual cards?
+Intent: getting spare card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The application reverted my top-up.
+Intent: top up reverted
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I use this card at an ATM?
+Intent: atm support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I deal with a stolen card?
+Intent: lost or stolen card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I transfer money to a beneficiery?
+Intent: beneficiary not allowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Could you please check one of my transfer which i made few hours ago from my UK bank account, as its not showing yet.
+Intent: balance not updated after bank transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Please close my account. I am unsatisfied with your service.
+Intent: terminate account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need to update my personal details
+Intent: edit personal details
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I activate my card>
+Intent: activate my card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I freeze my card right now?
+Intent: compromised card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My card still hasn't arrived after 2 weeks. Is it lost?
+Intent: card arrival
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: ATM still has my card
+Intent: card swallowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What can I do if contactless doesn't work?
+Intent: contactless not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Help!  The atm won't give me my card back.
+Intent: card swallowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: May I choose between Visa and Mastercard?
+Intent: visa or mastercard
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My card stopped working when I use it
+Intent: card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I've notice I was charged for withdrawing cash, can you explain why?
+Intent: cash withdrawal charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why did I have to pay more when I do it with my card?
+Intent: card payment fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the limit to a top-up?
+Intent: top up limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why was my top-up unsuccessful?
+Intent: top up failed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Unknown direct deposit
+Intent: direct debit payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My top-up failed, WHY?
+Intent: top up failed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How long does an item I bought show as pending?
+Intent: pending card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I change currencies to euros?
+Intent: fiat currency support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The app reverted my top off.
+Intent: top up reverted
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The ATM ate my card.
+Intent: card swallowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: It seems I was overcharged when I used an ATM while on vacation. If I knew about your fees in advance I sure would have gone somewhere else.
+Intent: wrong exchange rate for cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why does top-up need verifying?
+Intent: verify top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: i live in the US can i still get a card?
+Intent: country support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Fix my contactless
+Intent: contactless not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I transferred money yesterday, but it still isn't available?
+Intent: pending transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: After the transfer, the balance did not update.
+Intent: balance not updated after bank transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I top-up as much as I want?
+Intent: top up limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why isn't my card working?
+Intent: card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need help activating my new card.
+Intent: activate my card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My cash withdrawal is still showing as pending.
+Intent: pending cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where can my card be delivered?
+Intent: order physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why hasn't my balance increased after depositing a check?
+Intent: balance not updated after cheque or cash deposit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will it automatically top-up money if there isn't a lot left?
+Intent: automatic top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I sent money.  They haven't received it.
+Intent: transfer not received by recipient
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Hello, I found the card I misplaced and I need to reactive it, how do I do that?
+Intent: card linking
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I topped up by card a while ago and it's still pending, surely it should be done by now?
+Intent: pending top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: You keep declining my transfers? It's always been working really well so far, but when I tried to buy something just now the card got declined. I tried couple times already but same thing.
+Intent: declined transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where do you get your exchange rates from?
+Intent: exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why did my top up not work?
+Intent: top up failed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I would like to know why my payment is still pending, can you help?
+Intent: pending transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The exchange rate would be?
+Intent: exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why isn't my virtual card working?
+Intent: virtual card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I am seeing in the App a some cash withdrawal that its not mine
+Intent: cash withdrawal not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I cancel my card? There are charges on my account that I didn't make.
+Intent: cash withdrawal not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?
+Intent: card payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do I need to verify my identity to use my account?
+Intent: why verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you freeze my card it was stolen
+Intent: lost or stolen card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: May I have another card?
+Intent: getting spare card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I make sure I don't run out of money on my card while traveling?
+Intent: automatic top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will I be charged a fee for exchanging foreign currencies?
+Intent: exchange charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I got a fee for an ATM withdrawal.
+Intent: cash withdrawal charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have to have several disposable cards per day.
+Intent: disposable card limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I modify my details?
+Intent: edit personal details
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The exchange rate given to me wasn't correct, after i purchased an item
+Intent: card payment wrong exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I can't top up my account using my American Express with Apple Pay.
+Intent: apple pay or google pay
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I open up an account for my child?
+Intent: age limit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I unblock my pin?
+Intent: pin blocked
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My card was rejected at the store for some reason, can you look into this for me?
+Intent: declined card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I'm not familiar with a card payment.
+Intent: card payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I want to top up using cash, where can I do that?
+Intent: top up by cash or cheque
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I cancel a transfer
+Intent: cancel transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where can I find an ATM to use this card?
+Intent: atm support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is a pending payment?
+Intent: pending card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you explain disposable cards?
+Intent: get disposable virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need the source of my funds verified. How do I do this?
+Intent: verify source of funds
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: There is a payment that is not mine.
+Intent: card payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I topped up but the app did not accept it.
+Intent: top up failed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I purchased an item and the exchange rate I was given was incorrect.
+Intent: card payment wrong exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The money would not transfer to a beneficiary.
+Intent: beneficiary not allowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: how long til my cash out goes through?
+Intent: pending cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I am having trouble proving my identity.
+Intent: unable to verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need to top up cash, How do I do it?
+Intent: top up by cash or cheque
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why hasn't my transfer been made?
+Intent: failed transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Are there any specific ATMs that this card can be used at?
+Intent: atm support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I was double charged, and the second charge is showing as "pending". How long will it be before I get my money back once the second charge has been refunded?
+Intent: pending card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What countries do you do business in?
+Intent: country support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I exchange my GBP to AUD?
+Intent: exchange via app
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: When does the money get transferred to my account
+Intent: transfer timing
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What steps do I need to take to change my card PIN?
+Intent: change pin
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I'm not sure why I was charged an extra fee for transferring funds.
+Intent: transfer fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why is there a transaction that shows multiple times?
+Intent: transaction charged twice
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the maximum number of transactions I can make with one card?
+Intent: disposable card limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can i get a single use virtual card
+Intent: get disposable virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I tried to get $100 but I just got $20
+Intent: wrong amount of cash received
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can my friend send me money?
+Intent: receiving money
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you know why my card payment was reverted?
+Intent: reverted card payment?
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you tell me how to link one of your cards that I already have?
+Intent: card linking
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where can you deliver cards?
+Intent: order physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is my pending cash withdrawal processed?
+Intent: pending cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My phone is not with me at the moment so I will not be able to access the app.
+Intent: lost or stolen phone
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My transfer will not go through.
+Intent: failed transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I want to top my account by using a bank transfer. How would that work?
+Intent: transfer into account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The transfer I just made needs to be cancelled right now. It was my mistake. Please help me cancel it before it goes through!
+Intent: cancel transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Are there any extra hidden fees for exchanging currencies?
+Intent: exchange charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Since my pin is blocked, would you help me unblock it?
+Intent: pin blocked
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My payments from my virtual card keep getting rejected.
+Intent: virtual card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: There is an extra charge on my app that I was not told about or I was aware of!
+Intent: extra charge on statement
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: There is a Direct Debit that I don't recognize.
+Intent: direct debit payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: my phone is gone
+Intent: lost or stolen phone
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you explain the virtual cards limit?
+Intent: disposable card limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is it necessary to verify my top up?
+Intent: verify top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: When getting my ID checked, what are the steps involved?
+Intent: verify my identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I have a second card?
+Intent: getting spare card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I resent my passcode?
+Intent: passcode forgotten
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My card payment is pending.
+Intent: pending card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I bought something and returned it and the money from the return isn't in my account.
+Intent: Refund not showing up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the limit to number of transactions I can do with a disposable card?
+Intent: disposable card limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What fiat currencies are supported for holding and exchange?
+Intent: fiat currency support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I forgot my code to get into the app.
+Intent: passcode forgotten
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I relocated and need to change my personal details.
+Intent: edit personal details
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Which cards do you guys support? I want to top up using my credit card.
+Intent: supported cards and currencies
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How many days does a transfer from the US take?
+Intent: transfer timing
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you tell me where you get your exchange rates?
+Intent: exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The ATM won't give me my card back.
+Intent: card swallowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The balance on my account wasn't updated after I made a depost.
+Intent: balance not updated after cheque or cash deposit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: i think someone is using my card to withdraw money. Someone stole my wallet. What can I do? it is urgent.
+Intent: cash withdrawal not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What kind of documents do I need for the identity check?
+Intent: verify my identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why was I unable to do a transfer?
+Intent: declined transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Are there fees for adding money using an international card
+Intent: top up by card charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where can I order a virtual card?
+Intent: getting virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I fix a problem where my virtual card is rejected?
+Intent: virtual card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I think something may have happened that caused a charge to show up twice.
+Intent: transaction charged twice
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How much can I expect to pay to top up a US card?
+Intent: top up by card charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Payment i did not do
+Intent: card payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What are the ways for others to transfer me money?
+Intent: receiving money
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need a new PIN.
+Intent: change pin
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need your help in deleting my account.
+Intent: terminate account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What are the steps to getting a virtual card?
+Intent: getting virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My top up is not working in Apple Pay.
+Intent: apple pay or google pay
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I cancel a transfer if is already processed?
+Intent: cancel transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Are cheques accepted to my account? Mine didn't seem to work.
+Intent: balance not updated after cheque or cash deposit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I hold money in other currencies?
+Intent: fiat currency support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Am I able to choose my card?
+Intent: visa or mastercard
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I transfer funds from my bank to my top up account?
+Intent: transfer into account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is a non-electronic card available as well
+Intent: order physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need it delivered on a certain date.
+Intent: card delivery estimate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I'm not in the UK, can I get a card?
+Intent: country support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I use American Express to add money to my account?
+Intent: supported cards and currencies
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I've been charged more than once for the same transaction
+Intent: transaction charged twice
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need a new card, my current card is nearly expired.
+Intent: card about to expire
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What should I do if I think someone is using my card.
+Intent: compromised card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I had a duplicate card and got charged twice. How do I resolve this?
+Intent: transaction charged twice
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: There is an extra $1 charge
+Intent: extra charge on statement
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have completed a transfer but it is not showing up.
+Intent: balance not updated after bank transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why did I only get $20 when I tried to get $100
+Intent: wrong amount of cash received
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!
+Intent: failed transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I bought something but now I would like a refund. How do I do that?
+Intent: request refund
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: i was supposed to get a refund but my balance hasn't changed, why not?
+Intent: Refund not showing up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What are the steps to verify my identity?
+Intent: verify my identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the source of my money?
+Intent: verify source of funds
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I'm really stuck. I don't know why but my card payment has not gone through.
+Intent: declined card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Im waiting for my transaction to go through.
+Intent: transfer not received by recipient
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I transfer money to my account?
+Intent: transfer into account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where are cards delivered to?
+Intent: order physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why are you declining my payment? Everything was fine.
+Intent: declined card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I want to reverse my transaction from earlier
+Intent: cancel transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why would I be charged a fee for card payment?
+Intent: card payment fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: what is the process for setting up a pin
+Intent: get physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I went to top up and it is no longer there.  Was it sent back?
+Intent: top up reverted
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I ordered something ages ago online but it's simply not arriving. I've got enough! Give me back my money, I'm not paying these people.
+Intent: request refund
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I transfer money using a credit card?
+Intent: topping up by card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do my kids have to be a certain age to use this service?
+Intent: age limit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I make a withdraw if I am out of country from with out any fees at an ATM?
+Intent: wrong exchange rate for cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I tried verifying my ID, but it won't let me.
+Intent: unable to verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I Submitted a cheque couple days ago, nothing happened to my account yet.Would you please check What could be the possible issue?
+Intent: balance not updated after cheque or cash deposit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you do SWIFT transfers?
+Intent: top up by bank transfer charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I just got my card and want to use it, how do I activate my card?
+Intent: activate my card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: If I want to exchange currency, will there be extras?
+Intent: exchange charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have tried transferring money numerous times.  All I keep getting is an error message.  Can you tell me what is going on and how this van be fixed?
+Intent: beneficiary not allowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I think my card payment had been return
+Intent: reverted card payment?
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need help with a lost card
+Intent: lost or stolen card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What credit cards are supported?
+Intent: supported cards and currencies
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Am I allowed to use any card to make a payment?
+Intent: visa or mastercard
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why would a transfer fail?
+Intent: failed transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I made a card payment and a fee is showing up?
+Intent: card payment fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need information about an extra €1 fee in my statement.
+Intent: extra charge on statement
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you have a list of exchange rates?
+Intent: exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I don't like that I have to fill out so much information about my identity.
+Intent: why verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: If my kids wanted to use your service how old would they have to be?
+Intent: age limit
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The exchange rate for my transaction last Saturday seems to have been wrong I got charged extra.  Please fix.
+Intent: card payment wrong exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I can not get the app to know it is me.
+Intent: unable to verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is there a fee when you pay with your card?
+Intent: card payment fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What can I use my card to pay for?
+Intent: card acceptance
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How is the top-up card verified?
+Intent: verify top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What is the procedure for getting another card?
+Intent: getting spare card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: It appears my card expires next month, can I order a new one?
+Intent: card about to expire
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How much is a cross currency exchange, and can I check to see if I have any discounts available?
+Intent: exchange charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need to validate the source of my funds.
+Intent: verify source of funds
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will topping up by transfer lead to a charge on my account?
+Intent: top up by bank transfer charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I still don't have my pin.
+Intent: get physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My bank transfer is still not showing up in my account.
+Intent: balance not updated after bank transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How long do i have to wait for a transfer to reach my account?
+Intent: transfer timing
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: A couple weeks ago some money was deducted from my account by some seller that I don't remember. I'm pretty sure I didn't do that, but is it possible to trace back who that is just to make sure?
+Intent: direct debit payment not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: It looks like someone else withdrew cash from my account, can you help?
+Intent: cash withdrawal not recognised
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I bought something and the money appeared back into my account? Why?
+Intent: reverted card payment?
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I get rid of my account ASAP?
+Intent: terminate account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I will need to get a new card soon, how do I order?
+Intent: card about to expire
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will my friend be able to top off my account?
+Intent: topping up by card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Since my id hasn't been verified, when can I use my account?
+Intent: why verify identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: The receipient doesn't see my money transfer.
+Intent: transfer not received by recipient
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do i get my salary in the account?
+Intent: receiving money
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: how do i add money with my apple watch
+Intent: apple pay or google pay
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I've been waiting longer than expected for my card.
+Intent: card arrival
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: what is the charges for new card?
+Intent: contactless not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Approximately how long will an urgent transfer from China take?
+Intent: transfer timing
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What methods can I use to top up my account?
+Intent: top up by cash or cheque
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need my funds verified.
+Intent: verify source of funds
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What do I need to do to get a refund?
+Intent: request refund
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Where do I find the virtual card?
+Intent: getting virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will any business take this card?
+Intent: card acceptance
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: If I transfer money from my bank to top-up my account will I be charged?
+Intent: top up by bank transfer charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Which fiat currencies do you support?
+Intent: fiat currency support
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: When will the transfer go through?
+Intent: pending transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will I be charged if I use European bank card for top up?
+Intent: top up by card charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need someone to alert me as to what's going on. I had transferred an amount but the receiver is saying that the amount is somewhat less than what I sent over. I now have to make another transfer to make up the difference.
+Intent: transfer fee charged
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I am missing a refund.
+Intent: Refund not showing up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why could I not get cash?
+Intent: declined cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: When are cards delivered?
+Intent: card delivery estimate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can am I able to exchange currencies?
+Intent: exchange via app
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you have any idea on when I will receive my refund? I got my statement and it was not there.
+Intent: Refund not showing up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How would I use my money in a different country?
+Intent: exchange via app
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I was declined when I tried to get cash.
+Intent: declined cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I think something went wrong with my card delivery as I haven't received it yet.
+Intent: card arrival
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Using an ATM caused me to incur an additional fee. Why?
+Intent: cash withdrawal charge
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My credit card cancelled a payment for a purchase.
+Intent: reverted card payment?
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why isn't my transfer going through? I get a message saying it's not possible. I've had no issues in the past.
+Intent: beneficiary not allowed
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can you help my fix my contactless?
+Intent: contactless not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: May I choose when it's delivered?
+Intent: card delivery estimate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I give my friends access to my account so they can top it up for me?
+Intent: topping up by card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: If I want to top up, can I use Apple Pay?
+Intent: apple pay or google pay
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I think my child used my card while I wasn't home.
+Intent: compromised card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: lost phone, can i still access account?
+Intent: lost or stolen phone
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My cash withdrawal was partly declined
+Intent: wrong amount of cash received
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What would be the reason there's an extra fee on my statement?
+Intent: extra charge on statement
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Hello. Can you tell me if you use Visa or Mastercard?
+Intent: visa or mastercard
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can someone add money to my account?
+Intent: topping up by card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I found my card, can I add it to the app?
+Intent: card linking
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How long will it take for the card to arrive?
+Intent: card delivery estimate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have forgotten my passcode to access my app
+Intent: passcode forgotten
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?
+Intent: pending top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home
+Intent: wrong exchange rate for cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: why hasn't my top up gone through yet
+Intent: pending top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can I still use the app if I switched phones?
+Intent: lost or stolen phone
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My card isn't working anymore.
+Intent: card not working
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?
+Intent: card arrival
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you have a top-up limit?
+Intent: top up limits
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How can I transfer money from an outside bank?
+Intent: transfer into account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: can you assist me with the auto top up ?
+Intent: automatic top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is this where I order a virtual card?
+Intent: getting virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I find the verification code for my top-up card?
+Intent: verify top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How long does a transfer stay pending?
+Intent: pending transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I transferred the rent payment for my new place a couple days ago but the landlord says it's not there yet, despite showing up as done on my side. I checked the account number I sent it to and it's definitely correct. Can you please verify if the transaction really went through or not?
+Intent: transfer not received by recipient
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Is it possible to also get a disposable virtual card?
+Intent: get disposable virtual card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I need AUD not GBP, how do I change it?
+Intent: exchange via app
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: About this card PIN?
+Intent: get physical card
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I have a card payment that was declined, but why?
+Intent: declined card payment
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Can i change my PIN at the ATM?
+Intent: change pin
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: please delete my account, your services are not up to par.
+Intent: terminate account
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: How do I update my current residence details?
+Intent: edit personal details
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: My cash withdrawal charged me the wrong exchange rate
+Intent: wrong exchange rate for cash withdrawal
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Do you have any limit on the auto top-up?
+Intent: automatic top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: What's going on with the top-up? All it says is pending, pending, pending! I use your service several times a week and have never had a problem before! What's going on here?
+Intent: pending top up
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I bought something overseas and the wrong exchange rate is on my statement.
+Intent: card payment wrong exchange rate
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: When I try and to buy something using my card it keeps getting declined.
+Intent: declined transfer
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: I would like to know how I can verify my Identity.
+Intent: verify my identity
+
+Classify the intent of this banking customer query. Reply with the intent label only.
+
+Query: Why did the ATM machine fail to give me a cash withdrawal?
+Intent: declined cash withdrawal
+

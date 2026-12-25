@@ -1,0 +1,6 @@
+unsloth_env/
+models/
+checkpoints/
+__pycache__/
+
+unsloth_compiled_cache/

@@ -1,0 +1,4 @@
+experiment,lora_rank,lora_alpha,train_examples,epochs,seed,trainable_params,final_loss,train_minutes,peak_vram_gb,correct,n_eval,accuracy,status,timestamp
+lora_rank,8,8,4000,1,42,8716288,0.5997,9.2,1.99,244,300,0.8133,ok,2026-12-26 21:40
+lora_rank,16,16,4000,1,42,17432576,0.5892,8.5,2.7,254,300,0.8467,ok,2026-12-26 21:49
+lora_rank,64,64,4000,1,42,69730304,0.5727,6.3,3.91,263,300,0.8767,ok,2026-12-26 21:56

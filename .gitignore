@@ -4,3 +4,23 @@ checkpoints/
 __pycache__/
 
 unsloth_compiled_cache/
+
+# large model files (shared through Google Drive, not Git)
+*.gguf
+*.safetensors
+*.bin
+merged_16bit/
+experiments/
+lora_*/
+outputs/
+
+# environments and tools
+venv/
+.venv/
+llama.cpp/
+llama-bin/
+
+# scratch
+predictions_sanity/
+*.pyc
+.ipynb_checkpoints/

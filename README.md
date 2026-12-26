@@ -64,7 +64,7 @@ Unsloth, Hugging Face Transformers, TRL and PEFT for fine-tuning (QLoRA, 4-bit b
 
 The model files (1.1 to 3.4 GB each) are too large for GitHub and are shared separately:
 
-- Google Drive: **[add link here]**
+- Google Drive: **https://drive.google.com/file/d/1LV3sH8b2eiJb4wxu4UFoYCo_X9R625jn/view?usp=sharing**
 
 ## Dataset
 

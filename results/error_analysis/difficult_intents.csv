@@ -1,0 +1,78 @@
+﻿intent,n_queries,accuracy_%_usable_variants,most_confused_with
+pending transfer,4,35.7,transfer not received by recipient
+failed transfer,4,42.9,beneficiary not allowed
+declined transfer,4,50.0,failed transfer
+compromised card,3,61.9,lost or stolen card
+disposable card limits,4,64.3,(not a label)
+pending card payment,4,67.9,transaction charged twice
+why verify identity,4,67.9,unable to verify identity
+visa or mastercard,4,71.4,supported cards and currencies
+wrong exchange rate for cash withdrawal,4,71.4,cash withdrawal charge
+automatic top up,4,75.0,top up limits
+beneficiary not allowed,4,75.0,(not a label)
+cash withdrawal not recognised,4,75.0,card payment not recognised
+contactless not working,4,75.0,order physical card
+exchange via app,4,75.0,exchange rate
+lost or stolen card,4,75.0,card arrival
+pending top up,4,75.0,top up failed
+topping up by card,4,75.0,transfer into account
+transfer fee charged,4,75.0,card payment fee charged
+verify source of funds,4,75.0,verify my identity
+wrong amount of cash received,4,75.0,declined cash withdrawal
+transfer not received by recipient,4,78.6,pending transfer
+apple pay or google pay,4,82.1,(not a label)
+declined card payment,4,82.1,card not working
+declined cash withdrawal,4,82.1,wrong amount of cash received
+get physical card,4,82.1,change pin
+lost or stolen phone,4,82.1,(not a label)
+refund not showing up,4,82.1,reverted card payment
+card about to expire,4,85.7,order physical card
+get disposable virtual card,4,85.7,getting virtual card
+card arrival,4,89.3,card delivery estimate
+transfer into account,4,89.3,top up by bank transfer charge
+change pin,3,90.5,get physical card
+receiving money,3,90.5,transfer into account
+balance not updated after cheque or cash deposit,4,96.4,balance not updated after bank transfer
+card payment wrong exchange rate,4,96.4,wrong exchange rate for cash withdrawal
+unable to verify identity,4,96.4,pin blocked
+activate my card,4,100.0,
+age limit,4,100.0,
+balance not updated after bank transfer,4,100.0,
+cancel transfer,4,100.0,
+card delivery estimate,4,100.0,
+card not working,4,100.0,
+card payment fee charged,4,100.0,
+card payment not recognised,4,100.0,
+card swallowed,4,100.0,
+cash withdrawal charge,4,100.0,
+direct debit payment not recognised,4,100.0,
+edit personal details,4,100.0,
+exchange charge,4,100.0,
+exchange rate,4,100.0,
+extra charge on statement,4,100.0,
+fiat currency support,4,100.0,
+getting spare card,4,100.0,
+getting virtual card,4,100.0,
+order physical card,4,100.0,
+passcode forgotten,4,100.0,
+pending cash withdrawal,4,100.0,
+request refund,4,100.0,
+reverted card payment,4,100.0,
+supported cards and currencies,4,100.0,
+terminate account,4,100.0,
+top up by bank transfer charge,4,100.0,
+top up by card charge,4,100.0,
+top up by cash or cheque,4,100.0,
+top up failed,4,100.0,
+top up limits,4,100.0,
+top up reverted,4,100.0,
+transaction charged twice,4,100.0,
+transfer timing,4,100.0,
+verify my identity,4,100.0,
+verify top up,4,100.0,
+virtual card not working,4,100.0,
+atm support,3,100.0,
+card acceptance,3,100.0,
+card linking,3,100.0,
+country support,3,100.0,
+pin blocked,3,100.0,

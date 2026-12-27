@@ -1,0 +1,23 @@
+﻿id,query,true,F16_answer
+20,Somehow I am missing my card.  What should I do?,lost or stolen card,card arrival
+24,"Why did I get charged for something I bought online? Even though it was international, I thought it would be covered.",transfer fee charged,card payment fee charged
+38,Can I freeze my card right now?,compromised card,lost or stolen card
+59,"I transferred money yesterday, but it still isn't available?",pending transfer,transfer not received by recipient
+74,"I would like to know why my payment is still pending, can you help?",pending transfer,pending card payment
+78,How do I cancel my card? There are charges on my account that I didn't make.,cash withdrawal not recognised,card payment not recognised
+83,How do I make sure I don't run out of money on my card while traveling?,automatic top up,top up limits
+107,Why hasn't my transfer been made?,failed transfer,transfer not received by recipient
+109,"I was double charged, and the second charge is showing as ""pending"". How long will it be before I get my money back once the second charge has been refunded?",pending card payment,transaction charged twice
+116,What is the maximum number of transactions I can make with one card?,disposable card limits,card limits
+125,My transfer will not go through.,failed transfer,beneficiary not allowed
+152,Why was I unable to do a transfer?,declined transfer,failed transfer
+197,Can I make a withdraw if I am out of country from with out any fees at an ATM?,wrong exchange rate for cash withdrawal,cash withdrawal charge
+203,I have tried transferring money numerous times.  All I keep getting is an error message.  Can you tell me what is going on and how this van be fixed?,beneficiary not allowed,transfer failed
+207,Am I allowed to use any card to make a payment?,visa or mastercard,supported cards and currencies
+233,"Since my id hasn't been verified, when can I use my account?",why verify identity,unable to verify identity
+238,what is the charges for new card?,contactless not working,order physical card
+241,I need my funds verified.,verify source of funds,verify my identity
+267,My cash withdrawal was partly declined,wrong amount of cash received,declined cash withdrawal
+270,How can someone add money to my account?,topping up by card,top up by bank transfer charge
+274,"OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?",pending top up,top up failed
+298,When I try and to buy something using my card it keeps getting declined.,declined transfer,declined card payment

@@ -1,0 +1,13 @@
+﻿id,query,true,F16_answer,Q4_K_M_answer
+80,Do I need to verify my identity to use my account?,why verify identity,why verify identity,verify my identity
+89,I can't top up my account using my American Express with Apple Pay.,apple pay or google pay,apple pay or google pay,apple pay not working
+92,"My card was rejected at the store for some reason, can you look into this for me?",declined card payment,declined card payment,card not working
+134,Can you explain the virtual cards limit?,disposable card limits,disposable card limits,getting virtual card
+159,What are the ways for others to transfer me money?,receiving money,receiving money,transfer into account
+160,I need a new PIN.,change pin,change pin,get physical card
+163,My top up is not working in Apple Pay.,apple pay or google pay,apple pay or google pay,apple pay not working
+167,Am I able to choose my card?,visa or mastercard,visa or mastercard,card acceptance
+255,How would I use my money in a different country?,exchange via app,exchange via app,exchange rate
+265,I think my child used my card while I wasn't home.,compromised card,compromised card,card payment not recognised
+279,"I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",card arrival,card arrival,card delivery estimate
+288,"I need AUD not GBP, how do I change it?",exchange via app,exchange via app,exchange rate

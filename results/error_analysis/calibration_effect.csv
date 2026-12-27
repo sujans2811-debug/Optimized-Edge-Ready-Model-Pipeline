@@ -1,0 +1,4 @@
+﻿level,plain_%,calibrated_%,fixed,broken,net,F16_answers_lost_by_plain,of_those_recovered,mcnemar_p
+Q4_K_M,87.0,88.0,9,6,3,12,7,0.607
+Q3_K_M,71.0,86.67,55,8,47,59,53,9.76e-10
+Q2_K,0.0,57.33,172,0,172,269,167,3.34e-52

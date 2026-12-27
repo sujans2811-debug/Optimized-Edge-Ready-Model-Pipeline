@@ -1,0 +1,238 @@
+﻿id,query,true,Q2_K_answer,Q2_K_imat_answer,effect
+5,Tell me if there are any top-up limits?,top up limits,"What top-up policies do you have?
+Intent",top up limits,fixed
+6,Can you top-up a card with a cheque?,top up by cash or cheque,Why: The intent is a simple query about topping up with,top up by cash or cheque,fixed
+7,How do I unblock my pin after entering it wrong too many times?,pin blocked,"How many times can I try to enter the pin?
+If",pin blocked,fixed
+8,"I tired to move my money, but my transfer was declined.",declined transfer,What type of banking customer query should be posted?,declined transfer,fixed
+10,I need to reset my passcode. How do I do it?,passcode forgotten,What steps should be taken to reset my passcode?,passcode forgotten,fixed
+11,I think my top-up was cancelled.,top up reverted,Why is top-up failing?,top up reverted,fixed
+12,How can I resolve a problem where my card won't go through at all?,card not working,The problem is that the card is not working anymore. What,card not working,fixed
+14,Where can the card be used?,card acceptance,What is the intent of a banking customer query?,card acceptance,fixed
+15,"Hey, my card was declined at an ATM in the city centre theatre. My account says the transaction is pending, though. I didn't get the money, though, so what does that mean?",pending cash withdrawal,"The issue is a pending transfer.
+Why is the transfer pending",pending cash withdrawal,fixed
+17,What is the point of an identity check?,why verify identity,"Why is an identity check important?
+Intent:",why verify identity,fixed
+18,Do you support all cards and currencies?,supported cards and currencies,Which currency exchange rates are you using?,supported cards and currencies,fixed
+21,What is the reason for this fee I got after a simple cash withdrawal?,cash withdrawal charge,"Why did I get charged for a cash withdrawal?
+Intent:",cash withdrawal charge,fixed
+22,I don't think I made this charge on my debit statement.,direct debit payment not recognised,Intent,direct debit payment not recognised,fixed
+23,Why were there additional charges when transferring?,transfer fee charged,"Why can't I use my card to top up?
+Intent",transfer fee charged,fixed
+25,The withdrawal was declined I am unsure as to why this happened?,declined cash withdrawal,"The user is looking for a refund.
+Reply to the customer",declined cash withdrawal,fixed
+26,"I need to order a  new card, mine is about to expire and I need to know how much it will cost and how long until I receive it.",card about to expire,Intent,card about to expire,fixed
+27,I cannot make transactions with my virtual card.,virtual card not working,Which banking feature should be selected?,virtual card not working,fixed
+28,I asked for 100 but only got 20.,wrong amount of cash received,Query: I asked for 100 but only got,wrong amount of cash received,fixed
+30,The application reverted my top-up.,top up reverted,"The error message is: Reverted transaction
+Intent:",top up reverted,fixed
+32,How do I deal with a stolen card?,lost or stolen card,Intent,lost or stolen card,fixed
+33,Can I transfer money to a beneficiery?,beneficiary not allowed,The query is: How can I get money from a bank,beneficiary not allowed,fixed
+35,Please close my account. I am unsatisfied with your service.,terminate account,What should the intent of the customer query be?,terminate account,fixed
+39,My card still hasn't arrived after 2 weeks. Is it lost?,card arrival,Why did it take so long to get the card?,card arrival,fixed
+40,ATM still has my card,card swallowed,"The user is looking for a card replacement.
+The reason is",card swallowed,fixed
+41,What can I do if contactless doesn't work?,contactless not working,"What kind of card is this?
+intent",contactless not working,fixed
+42,Help!  The atm won't give me my card back.,card swallowed,What type of card is this about?,card swallowed,fixed
+44,My card stopped working when I use it,card not working,The issue is that the card is not working when I use,card not working,fixed
+45,"I've notice I was charged for withdrawing cash, can you explain why?",cash withdrawal charge,Why would someone not want to be in the app?,cash withdrawal charge,fixed
+46,Why did I have to pay more when I do it with my card?,card payment fee charged,Why did I have to pay more when I do it with,card payment fee charged,fixed
+47,What is the limit to a top-up?,top up limits,"What is the top-up limit for?
+Intent",top up limits,fixed
+48,Why was my top-up unsuccessful?,top up failed,The issue was that top up card recognition is limited. ,top up failed,fixed
+49,Unknown direct deposit,direct debit payment not recognised,"Which transaction type is this?
+Answer:",direct debit payment not recognised,fixed
+50,"My top-up failed, WHY?",top up failed,The reason for a top-up failure is that the card payment,top up failed,fixed
+54,The ATM ate my card.,card swallowed,The error message is: ATM error – card swallowed!,card swallowed,fixed
+55,It seems I was overcharged when I used an ATM while on vacation. If I knew about your fees in advance I sure would have gone somewhere else.,wrong exchange rate for cash withdrawal,The query is: Customer is on vacation and is overcharged,wrong exchange rate for cash withdrawal,fixed
+58,Fix my contactless,contactless not working,"Contactless support
+Intent:",contactless not working,fixed
+60,"After the transfer, the balance did not update.",balance not updated after bank transfer,"The user wants to update the account balance after a transfer.
+",balance not updated after bank transfer,fixed
+61,Can I top-up as much as I want?,top up limits,"What kind of card is this?
+Intent",top up limits,fixed
+62,Why isn't my card working?,card not working,"Why does my card not work?
+Intent:",card not working,fixed
+63,I need help activating my new card.,activate my card,"Why is the process to activate a card complicated?
+Because it",activate my card,fixed
+64,My cash withdrawal is still showing as pending.,pending cash withdrawal,"The user is looking for a pending cash withdrawal.
+Why is",pending cash withdrawal,fixed
+68,I sent money.  They haven't received it.,transfer not received by recipient,Contactless payments are approved for use.,transfer not received by recipient,fixed
+69,"Hello, I found the card I misplaced and I need to reactive it, how do I do that?",card linking,The intent is: Lost card – investigation of how to react,card linking,fixed
+70,"I topped up by card a while ago and it's still pending, surely it should be done by now?",pending top up,Why is top up still pending?,pending top up,fixed
+71,"You keep declining my transfers? It's always been working really well so far, but when I tried to buy something just now the card got declined. I tried couple times already but same thing.",declined transfer,The reason for the declined transfer is: The card payment failed,declined transfer,fixed
+72,Where do you get your exchange rates from?,exchange rate,"Which currency exchange rates do you use for this,?
+Intent",exchange rate,fixed
+73,Why did my top up not work?,top up failed,"Why can't I use my card?
+Intent",top up failed,fixed
+75,The exchange rate would be?,exchange rate,"The intent is: \
+The exchange rate is calculated automatically when",exchange rate,fixed
+76,Why isn't my virtual card working?,virtual card not working,"Why doesn't my virtual card work?
+Customer support
+Virtual",virtual card not working,fixed
+77,I am seeing in the App a some cash withdrawal that its not mine,cash withdrawal not recognised,The issue is a cash withdrawal that was not made by me,cash withdrawal not recognised,fixed
+80,Do I need to verify my identity to use my account?,why verify identity,Why is verification required for the customer to use the account?,why verify identity,fixed
+82,May I have another card?,getting spare card,Why is a card subject to the customer's control?,getting spare card,fixed
+84,Will I be charged a fee for exchanging foreign currencies?,exchange charge,Why is the exchange of foreign currencies a problem?,exchange charge,fixed
+85,I got a fee for an ATM withdrawal.,cash withdrawal charge,Why is a transaction with an ATM machine not allowed?,Cash withdrawal charge,fixed
+86,I have to have several disposable cards per day.,disposable card limits,"Intent: Obtain virtual cards
+ást
+The reason for imposing",disposable card limits,fixed
+88,"The exchange rate given to me wasn't correct, after i purchased an item",card payment wrong exchange rate,What type of payment currency exchange rate calculation should be made?,card payment wrong exchange rate,fixed
+91,Can I unblock my pin?,pin blocked,Why: The process of unblocking a pin is not supported,pin blocked,fixed
+93,I'm not familiar with a card payment.,card payment not recognised,Intent,card payment not recognised,fixed
+95,Can I cancel a transfer,cancel transfer,The user wants to be able to cancel a transfer. ,cancel transfer,fixed
+97,What is a pending payment?,pending card payment,"What is a pending payment?
+intent",pending card payment,fixed
+99,I need the source of my funds verified. How do I do this?,verify source of funds,"Why is verification necessary?
+Intent:",verify source of funds,fixed
+100,There is a payment that is not mine.,card payment not recognised,Why is it important that I know the source of this transaction,card payment not recognised,fixed
+101,I topped up but the app did not accept it.,top up failed,Top up ↔ Pay [Payment,top up failed,fixed
+102,I purchased an item and the exchange rate I was given was incorrect.,card payment wrong exchange rate,The request is: I purchased an item and the exchange rate,card payment wrong exchange rate,fixed
+103,The money would not transfer to a beneficiary.,beneficiary not allowed,Why is the process for transferring money to a beneficiary complicated?,beneficiary not allowed,fixed
+104,how long til my cash out goes through?,pending cash withdrawal,Why is a transaction for a cash withdrawal not possible?,pending cash withdrawal,fixed
+105,I am having trouble proving my identity.,unable to verify identity,The issue is: The customer is having trouble verifying their identity,unable to verify identity,fixed
+107,Why hasn't my transfer been made?,failed transfer,Why can't I use the transfer function?,failed transfer,fixed
+108,Are there any specific ATMs that this card can be used at?,atm support,What is the latest version of the app?,ATM support,fixed
+110,What countries do you do business in?,country support,Which country do you do business in?,country support,fixed
+112,When does the money get transferred to my account,transfer timing,Why is the verification step important?,transfer timing,fixed
+113,What steps do I need to take to change my card PIN?,change pin,"What kind of card PIN is it?
+Intent:",change pin,fixed
+114,I'm not sure why I was charged an extra fee for transferring funds.,transfer fee charged,Why would someone not be able to transfer funds?,transfer fee charged,fixed
+115,Why is there a transaction that shows multiple times?,transaction charged twice,Why did you put the money in the wrong place?,transaction charged twice,fixed
+118,I tried to get $100 but I just got $20,wrong amount of cash received,**Intent:**,wrong amount of cash received,fixed
+119,How can my friend send me money?,receiving money,"How can I get money from my friend?
+Intent",receiving money,fixed
+120,Do you know why my card payment was reverted?,reverted card payment,"Why would my card payment be reverted?
+Intent:",reverted card payment,fixed
+121,Can you tell me how to link one of your cards that I already have?,card linking,"The user wants to add a new card to their account.
+
+",card linking,fixed
+123,Is my pending cash withdrawal processed?,pending cash withdrawal,The user wants to know what the process for a pending cash,pending cash withdrawal,fixed
+125,My transfer will not go through.,failed transfer,The reason would be:,failed transfer,fixed
+127,The transfer I just made needs to be cancelled right now. It was my mistake. Please help me cancel it before it goes through!,cancel transfer,The user is looking for a transfer between two accounts.,cancel transfer,fixed
+128,Are there any extra hidden fees for exchanging currencies?,exchange charge,Why is the process of getting money on the app so hard,exchange charge,fixed
+129,"Since my pin is blocked, would you help me unblock it?",pin blocked,"What should the intent of the customer query be?
+Intent",pin blocked,fixed
+132,There is a Direct Debit that I don't recognize.,direct debit payment not recognised,The user is trying to get a direct debit payment to be,direct debit payment not recognised,fixed
+135,Is it necessary to verify my top up?,verify top up,Why is top up verification necessary?,verify top up,fixed
+138,Can I resent my passcode?,passcode forgotten,"What is the intent of a banking customer query?
+",passcode forgotten,fixed
+139,My card payment is pending.,pending card payment,The reason why a card payment is pending is still pending.,pending card payment,fixed
+141,What is the limit to number of transactions I can do with a disposable card?,disposable card limits,What information is needed to determine the intent of this banking customer,disposable card limits,fixed
+143,I forgot my code to get into the app.,passcode forgotten,Intent,passcode forgotten,fixed
+146,How many days does a transfer from the US take?,transfer timing,The intent of a banking customer query is to provide information about,transfer timing,fixed
+147,Can you tell me where you get your exchange rates?,exchange rate,What is the source of the money?,exchange rate,fixed
+148,The ATM won't give me my card back.,card swallowed,The query is: The ATM won't give me my card,card swallowed,fixed
+150,i think someone is using my card to withdraw money. Someone stole my wallet. What can I do? it is urgent.,cash withdrawal not recognised,The query is: A customer thinks someone is using their card,cash withdrawal not recognised,fixed
+151,What kind of documents do I need for the identity check?,verify my identity,"Why is the verification process for a bank customer so sensitive?
+",verify my identity,fixed
+154,Where can I order a virtual card?,getting virtual card,"The query is: How can I get a virtual card?
+",getting virtual card,fixed
+155,How can I fix a problem where my virtual card is rejected?,virtual card not working,"What type of problem is this?
+Intent:",virtual card not working,fixed
+156,I think something may have happened that caused a charge to show up twice.,transaction charged twice,"The user wants a new card.
+ilver: The intent label",transaction charged twice,fixed
+159,What are the ways for others to transfer me money?,receiving money,"The user is asking about the source of their money.
+Why",receiving money,fixed
+161,I need your help in deleting my account.,terminate account,Why is it so hard to get a new account?,terminate account,fixed
+162,What are the steps to getting a virtual card?,getting virtual card,What is the source of these transactions?,getting virtual card,fixed
+164,Can I cancel a transfer if is already processed?,cancel transfer,"The user wants to know how to cancel a transfer.
+Answer",cancel transfer,fixed
+166,Can I hold money in other currencies?,fiat currency support,Which currency exchange options do you have?,fiat currency support,fixed
+168,How can I transfer funds from my bank to my top up account?,transfer into account,What type of transaction is this?,transfer into account,fixed
+172,How can I use American Express to add money to my account?,supported cards and currencies,"How can I use American Express to top up my account?
+",supported cards and currencies,fixed
+173,I've been charged more than once for the same transaction,transaction charged twice,"The user wants to know why a transaction was charged twice.
+",transaction charged twice,fixed
+174,"I need a new card, my current card is nearly expired.",card about to expire,"Why: The customer is expecting a new card, but the",card about to expire,fixed
+175,What should I do if I think someone is using my card.,compromised card,What type of card fraud is happening? Reply with the intent,compromised card,fixed
+177,There is an extra $1 charge,extra charge on statement,"The customer should know about extra charges.
+The customer should know",extra charge on statement,fixed
+179,Why did I only get $20 when I tried to get $100,wrong amount of cash received,"Why did my top-up was denied?
+Intent:",wrong amount of cash received,fixed
+180,"Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!",failed transfer,The issue is that you're trying to transfer a house and,failed transfer,fixed
+181,I bought something but now I would like a refund. How do I do that?,request refund,Why is it so hard to figure out what the customer wants,request refund,fixed
+183,What are the steps to verify my identity?,verify my identity,"The query should be replied with the intent label only.
+
+Answer",verify my identity,fixed
+184,What is the source of my money?,verify source of funds,The source of my money is the account holder.,verify source of funds,fixed
+187,How do I transfer money to my account?,transfer into account,"The user wants to transfer money to a beneficiary.
+
+What information",transfer into account,fixed
+189,Why are you declining my payment? Everything was fine.,declined card payment,Why is declining a payment not allowed?,declined card payment,fixed
+190,I want to reverse my transaction from earlier,cancel transfer,"The user wants to reverse a transaction.
+The action is a",cancel transfer,fixed
+191,Why would I be charged a fee for card payment?,card payment fee charged,Why would I be charged a fee for card payment?,card payment fee charged,fixed
+196,Do my kids have to be a certain age to use this service?,age limit,What is the intent of a banking customer query?,age limit,fixed
+198,"I tried verifying my ID, but it won't let me.",unable to verify identity,Why is verification on the card important?,unable to verify identity,fixed
+199,"I Submitted a cheque couple days ago, nothing happened to my account yet.Would you please check What could be the possible issue?",balance not updated after cheque or cash deposit,"Contacting details
+Intent:",balance not updated after cheque or cash deposit,fixed
+201,"I just got my card and want to use it, how do I activate my card?",activate my card,"How do I activate my card?
+Intent:",activate my card,fixed
+204,I think my card payment had been return,reverted card payment,"The user is looking for a refund for a payment.
+Why",reverted card payment?,fixed
+208,Why would a transfer fail?,failed transfer,"The user wants to transfer money, but can't get the",failed transfer,fixed
+209,I made a card payment and a fee is showing up?,card payment fee charged,Payment fee structure disclosed – 2021-0,card payment fee charged,fixed
+210,I need information about an extra €1 fee in my statement.,extra charge on statement,Why is the top-up fee showing as a problem?,extra charge on statement,fixed
+211,Do you have a list of exchange rates?,exchange rate,What is the intent of a banking customer query?,exchange rate,fixed
+212,I don't like that I have to fill out so much information about my identity.,why verify identity,The intent is: Why is identity verification important?,why verify identity,fixed
+213,If my kids wanted to use your service how old would they have to be?,age limit,Why is the process of obtaining a new home not possible?,age limit,fixed
+215,I can not get the app to know it is me.,unable to verify identity,The query is: How do I get the app to know,unable to verify identity,fixed
+216,Is there a fee when you pay with your card?,card payment fee charged,Why would someone not want to pay with a card?,card payment fee charged,fixed
+217,What can I use my card to pay for?,card acceptance,"What type of card is this?
+Intent",card acceptance,fixed
+220,"It appears my card expires next month, can I order a new one?",card about to expire,"Query: How can I get a new card?
+Intent:",card about to expire,fixed
+222,I need to validate the source of my funds.,verify source of funds,Why is the verification process for the source of my funds required,verify source of funds,fixed
+223,Will topping up by transfer lead to a charge on my account?,top up by bank transfer charge,Why is a transaction from another currency account holder not allowed?,top-up by bank transfer charge,fixed
+225,My bank transfer is still not showing up in my account.,balance not updated after bank transfer,"What kind of transaction is this?
+The intent label only needs",balance not updated after bank transfer,fixed
+226,How long do i have to wait for a transfer to reach my account?,transfer timing,Intent,transfer timing,fixed
+227,"A couple weeks ago some money was deducted from my account by some seller that I don't remember. I'm pretty sure I didn't do that, but is it possible to trace back who that is just to make sure?",direct debit payment not recognised,Contactless card is a common way for sellers to get money,direct debit payment not recognised,fixed
+228,"It looks like someone else withdrew cash from my account, can you help?",cash withdrawal not recognised,Customer service: The intent label only needs to be provided.,cash withdrawal not recognised,fixed
+230,How do I get rid of my account ASAP?,terminate account,Why is the verification step required for a banking customer query?,terminate account,fixed
+233,"Since my id hasn't been verified, when can I use my account?",why verify identity,Why is the verification process required?,why verify identity,fixed
+239,Approximately how long will an urgent transfer from China take?,transfer timing,How long does a transfer take?,transfer timing,fixed
+240,What methods can I use to top up my account?,top up by cash or cheque,"What methods can I use to top up my account?
+Many",top up by cash or cheque,fixed
+241,I need my funds verified.,verify source of funds,"The user wants to verify their identity.
+Intent:",verify source of funds,fixed
+243,Where do I find the virtual card?,getting virtual card,"Virtual card information is on the card payment screen.
+How to",getting virtual card,fixed
+244,Will any business take this card?,card acceptance,"The query is: What can be used for this card?
+",card acceptance,fixed
+246,Which fiat currencies do you support?,fiat currency support,Which currencies do you support?,fiat currency support,fixed
+250,I am missing a refund.,refund not showing up,What type of information is needed to be entered into the system,Refund not showing up,fixed
+252,When are cards delivered?,card delivery estimate,The latest version of the customer query is: I need to,card delivery estimate,fixed
+254,Do you have any idea on when I will receive my refund? I got my statement and it was not there.,refund not showing up,The query is: How long does it take for a refund,Refund not showing up,fixed
+256,I was declined when I tried to get cash.,declined cash withdrawal,"Why is the process of getting cash declined?
+Intent:",declined cash withdrawal,fixed
+257,I think something went wrong with my card delivery as I haven't received it yet.,card arrival,"The intent is: Getting a physical card
+</think>",card arrival,fixed
+259,My credit card cancelled a payment for a purchase.,reverted card payment,Which transaction type is this?,reverted card payment,fixed
+261,Can you help my fix my contactless?,contactless not working,"Contactless support
+Contactless is a type of payment method",contactless not working,fixed
+267,My cash withdrawal was partly declined,wrong amount of cash received,"The user is trying to get cash from the ATM, but",wrong amount of cash received,fixed
+269,Hello. Can you tell me if you use Visa or Mastercard?,visa or mastercard,Type of customer query: Visa or Mastercard ,visa or mastercard,fixed
+271,"I found my card, can I add it to the app?",card linking,How can I add my card to the app?,card linking,fixed
+272,How long will it take for the card to arrive?,card delivery estimate,Customer inquiries about the delivery of a card can be classified as,card delivery estimate,fixed
+273,I have forgotten my passcode to access my app,passcode forgotten,Why is the passcode for the app not accessible?,passcode forgotten,fixed
+275,Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home,wrong exchange rate for cash withdrawal,Why is it so hard to find the right place for the,wrong exchange rate for cash withdrawal,fixed
+278,My card isn't working anymore.,card not working,The issue is that the card is not working anymore. Try,card not working,fixed
+279,"I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",card arrival,Why is the shipping date on an item important?,card arrival,fixed
+280,Do you have a top-up limit?,top up limits,"The query is about topping up, so the possible intent label",top up limits,fixed
+281,How can I transfer money from an outside bank?,transfer into account,"The user wants to add a new customer.
+ServiceImpling a",transfer into account,fixed
+284,How do I find the verification code for my top-up card?,verify top up,Contactless card vs. physical card – what are the features,verify top up,fixed
+285,How long does a transfer stay pending?,pending transfer,Intent,pending transfer,fixed
+290,"I have a card payment that was declined, but why?",declined card payment,"The standard answer for a declined payment is: ""The card",declined card payment,fixed
+291,Can i change my PIN at the ATM?,change pin,Contactless card is a type of card.,change pin,fixed
+292,"please delete my account, your services are not up to par.",terminate account,"The user wants to cancel a transaction, and is looking at",terminate account,fixed
+294,My cash withdrawal charged me the wrong exchange rate,wrong exchange rate for cash withdrawal,"The user wants to know the reason for a cash withdrawal.
+",wrong exchange rate for cash withdrawal,fixed
+296,"What's going on with the top-up? All it says is pending, pending, pending! I use your service several times a week and have never had a problem before! What's going on here?",pending top up,The intent label is: Top up deals,pending top up,fixed
+299,I would like to know how I can verify my Identity.,verify my identity,"Why is verification necessary?
+",verify my identity,fixed
+300,Why did the ATM machine fail to give me a cash withdrawal?,declined cash withdrawal,Why did the ATM machine fail to give me a cash withdrawal,declined cash withdrawal,fixed

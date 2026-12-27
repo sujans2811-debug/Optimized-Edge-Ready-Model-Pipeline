@@ -24,3 +24,7 @@ llama-bin/
 predictions_sanity/
 *.pyc
 .ipynb_checkpoints/
+
+# first forced-label run, measured with prompt caching on (not valid)
+predictions/old_grammar_with_cache/
+results/error_analysis/old_grammar_results_with_cache.csv

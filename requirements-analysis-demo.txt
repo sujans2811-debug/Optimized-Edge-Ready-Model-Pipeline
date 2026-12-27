@@ -1,0 +1,5 @@
+requests
+pandas
+numpy
+matplotlib>=3.6
+gradio>=5,<7

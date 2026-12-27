@@ -109,7 +109,8 @@ def ask(port, prompt):
         f"http://127.0.0.1:{port}/v1/chat/completions",
         json={"messages": [{"role": "user", "content": prompt}],
               "temperature": 0.0, "max_tokens": MAX_NEW_TOK,
-              "chat_template_kwargs": {"enable_thinking": False}},
+              "chat_template_kwargs": {"enable_thinking": False},
+            "cache_prompt": False},
         timeout=600)
     r.raise_for_status()
     return r.json()["choices"][0]["message"].get("content") or ""

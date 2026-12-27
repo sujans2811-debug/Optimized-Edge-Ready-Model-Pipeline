@@ -1,0 +1,48 @@
+﻿intent_a,intent_b,errors_pooled,variants_affected,errors_per_variant,shared_words,name_similarity
+pending transfer,transfer not received by recipient,14,7,2.0,transfer,0.25
+declined cash withdrawal,wrong amount of cash received,12,7,1.71,cash,0.17
+pending card payment,pending transfer,9,7,1.29,pending,0.25
+beneficiary not allowed,failed transfer,8,7,1.14,,0.0
+cash withdrawal charge,wrong exchange rate for cash withdrawal,8,7,1.14,cash withdrawal,0.33
+card payment fee charged,transfer fee charged,7,7,1.0,charged fee,0.4
+compromised card,lost or stolen card,7,7,1.0,card,0.25
+failed transfer,transfer not received by recipient,7,7,1.0,transfer,0.25
+pending card payment,transaction charged twice,7,7,1.0,,0.0
+declined transfer,failed transfer,7,7,1.0,transfer,0.33
+supported cards and currencies,visa or mastercard,7,7,1.0,,0.0
+unable to verify identity,why verify identity,7,7,1.0,identity verify,0.4
+contactless not working,order physical card,7,7,1.0,,0.0
+verify my identity,verify source of funds,7,7,1.0,verify,0.25
+card arrival,lost or stolen card,6,6,0.86,card,0.25
+card payment not recognised,cash withdrawal not recognised,6,6,0.86,recognised,0.2
+pending top up,top up failed,6,6,0.86,top up,0.5
+automatic top up,top up limits,5,5,0.71,top up,0.5
+refund not showing up,reverted card payment,5,5,0.71,,0.0
+change pin,get physical card,5,4,0.71,,0.0
+get disposable virtual card,getting virtual card,4,4,0.57,card virtual,0.4
+card about to expire,order physical card,4,4,0.57,card,0.17
+topping up by card,transfer into account,4,4,0.57,,0.0
+card not working,declined card payment,4,4,0.57,card,0.25
+card not working,declined transfer,4,4,0.57,,0.0
+exchange rate,exchange via app,4,3,0.57,exchange,0.25
+declined card payment,declined transfer,3,3,0.43,declined,0.25
+top up by bank transfer charge,transfer into account,3,3,0.43,transfer,0.14
+balance not updated after bank transfer,pending transfer,3,3,0.43,transfer,0.17
+disposable card limits,getting virtual card,3,3,0.43,card,0.2
+card arrival,card delivery estimate,3,2,0.43,card,0.25
+exchange via app,receiving money,2,2,0.29,,0.0
+verify my identity,why verify identity,2,2,0.29,identity verify,0.67
+disposable card limits,top up limits,2,2,0.29,limits,0.2
+receiving money,transfer into account,2,2,0.29,,0.0
+get physical card,pin blocked,2,2,0.29,,0.0
+top up by bank transfer charge,topping up by card,1,1,0.14,up,0.14
+balance not updated after bank transfer,balance not updated after cheque or cash deposit,1,1,0.14,after balance updated,0.38
+card not working,lost or stolen card,1,1,0.14,card,0.25
+card acceptance,visa or mastercard,1,1,0.14,,0.0
+card payment not recognised,compromised card,1,1,0.14,card,0.25
+pending top up,topping up by card,1,1,0.14,up,0.2
+pin blocked,unable to verify identity,1,1,0.14,,0.0
+cash withdrawal not recognised,direct debit payment not recognised,1,1,0.14,recognised,0.17
+declined card payment,pending card payment,1,1,0.14,card payment,0.5
+card payment wrong exchange rate,wrong exchange rate for cash withdrawal,1,1,0.14,exchange rate wrong,0.43
+lost or stolen phone,transfer into account,1,1,0.14,,0.0

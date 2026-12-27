@@ -1,0 +1,7 @@
+variant,mode,n_eval,plain_accuracy,plain_not_a_label,accuracy,seconds_per_query,threads,timestamp
+Q3_K_M_imat,plain_local,300,0.8667,5,0.8667,0.283,8,2026-12-27T18:53:43
+Q4_K_M,plain_local,300,0.87,4,0.87,0.315,8,2026-12-27T18:55:21
+F16,plain_local,300,0.8967,3,0.8967,0.871,8,2026-12-27T18:59:44
+Q3_K_M_imat,grammar,300,0.8667,5,0.8733,0.323,8,2026-12-27T19:01:25
+Q4_K_M,grammar,300,0.87,4,0.88,0.323,8,2026-12-27T19:03:04
+F16,grammar,300,0.8967,3,0.9,0.862,8,2026-12-27T19:07:27

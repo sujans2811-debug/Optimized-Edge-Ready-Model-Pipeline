@@ -1,0 +1,23 @@
+id,query,true,F16,verdict,reason
+20,Somehow I am missing my card.  What should I do?,lost or stolen card,card arrival,B,"'missing my card' can mean lost, or never arrived"
+24,"Why did I get charged for something I bought online? Even though it was international, I thought it would be covered.",transfer fee charged,card payment fee charged,A,"an online card purchase fee is a card payment fee, not a transfer fee"
+38,Can I freeze my card right now?,compromised card,lost or stolen card,B,freezing a card fits both compromised and lost/stolen
+59,"I transferred money yesterday, but it still isn't available?",pending transfer,transfer not received by recipient,B,"money sent yesterday and not there: pending, or not received"
+74,"I would like to know why my payment is still pending, can you help?",pending transfer,pending card payment,A,"'my payment is still pending' reads as a card payment, as the model said"
+78,How do I cancel my card? There are charges on my account that I didn't make.,cash withdrawal not recognised,card payment not recognised,A,charges I didn't make are card payments; nothing says cash withdrawal
+83,How do I make sure I don't run out of money on my card while traveling?,automatic top up,top up limits,C,not running out of money while travelling is automatic top up
+107,Why hasn't my transfer been made?,failed transfer,transfer not received by recipient,B,'transfer hasn't been made' fits failed and not received
+109,"I was double charged, and the second charge is showing as ""pending"". How long will it be before I get my money back once the second charge has been refunded?",pending card payment,transaction charged twice,B,a pending second charge fits pending payment and charged twice
+116,What is the maximum number of transactions I can make with one card?,disposable card limits,card limits,C,"the model invented a label, 'card limits'"
+125,My transfer will not go through.,failed transfer,beneficiary not allowed,C,'transfer will not go through' is a failed transfer
+152,Why was I unable to do a transfer?,declined transfer,failed transfer,B,'unable to do a transfer' fits declined and failed
+197,Can I make a withdraw if I am out of country from with out any fees at an ATM?,wrong exchange rate for cash withdrawal,cash withdrawal charge,A,"the query asks about ATM fees abroad, not the exchange rate"
+203,I have tried transferring money numerous times.  All I keep getting is an error message.  Can you tell me what is going on and how this van be fixed?,beneficiary not allowed,transfer failed,C,"the model invented a label, 'transfer failed'"
+207,Am I allowed to use any card to make a payment?,visa or mastercard,supported cards and currencies,B,'can I use any card' fits both card-type labels
+233,"Since my id hasn't been verified, when can I use my account?",why verify identity,unable to verify identity,B,fits why-verify and unable-to-verify
+238,what is the charges for new card?,contactless not working,order physical card,A,asks about the charge for a new card; nothing about contactless
+241,I need my funds verified.,verify source of funds,verify my identity,C,'funds verified' is verify source of funds
+267,My cash withdrawal was partly declined,wrong amount of cash received,declined cash withdrawal,B,a partly declined withdrawal fits both labels
+270,How can someone add money to my account?,topping up by card,top up by bank transfer charge,C,someone else adding money is closest to receiving money; label and answer both doubtful
+274,"OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?",pending top up,top up failed,B,a top up that won't load fits pending and failed
+298,When I try and to buy something using my card it keeps getting declined.,declined transfer,declined card payment,A,buying something with a card that gets declined is a declined card payment

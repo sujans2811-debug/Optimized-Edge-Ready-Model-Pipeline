@@ -1,0 +1,16 @@
+﻿id,query,true,Q4_K_M_answer,Q4_K_M_imat_answer,effect
+2,The app will not let me into my account.,unable to verify identity,unable to verify identity,pin blocked,broken
+80,Do I need to verify my identity to use my account?,why verify identity,verify my identity,why verify identity,fixed
+117,Can i get a single use virtual card,get disposable virtual card,get disposable virtual card,getting virtual card,broken
+159,What are the ways for others to transfer me money?,receiving money,transfer into account,receiving money,fixed
+160,I need a new PIN.,change pin,get physical card,change pin,fixed
+163,My top up is not working in Apple Pay.,apple pay or google pay,apple pay not working,apple pay or google pay,fixed
+167,Am I able to choose my card?,visa or mastercard,card acceptance,visa or mastercard,fixed
+168,How can I transfer funds from my bank to my top up account?,transfer into account,transfer into account,top up by bank transfer charge,broken
+180,"Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!",failed transfer,failed transfer,beneficiary not allowed,broken
+231,"I will need to get a new card soon, how do I order?",card about to expire,order physical card,card about to expire,fixed
+247,When will the transfer go through?,pending transfer,pending transfer,transfer not received by recipient,broken
+251,Why could I not get cash?,declined cash withdrawal,declined cash withdrawal,wrong amount of cash received,broken
+265,I think my child used my card while I wasn't home.,compromised card,card payment not recognised,compromised card,fixed
+277,Can I still use the app if I switched phones?,lost or stolen phone,phone number change,lost or stolen phone,fixed
+279,"I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",card arrival,card delivery estimate,card arrival,fixed

@@ -1,0 +1,449 @@
+﻿variant,true_intent,predicted,count,share_of_true_intent_%
+F16,pending transfer,transfer not received by recipient,2,50.0
+F16,lost or stolen card,card arrival,1,25.0
+F16,transfer fee charged,card payment fee charged,1,25.0
+F16,compromised card,lost or stolen card,1,33.3
+F16,pending card payment,pending transfer,1,25.0
+F16,pending transfer,pending card payment,1,25.0
+F16,cash withdrawal not recognised,card payment not recognised,1,25.0
+F16,automatic top up,top up limits,1,25.0
+F16,failed transfer,transfer not received by recipient,1,25.0
+F16,pending card payment,transaction charged twice,1,25.0
+F16,disposable card limits,(not a label),1,25.0
+F16,get disposable virtual card,getting virtual card,1,25.0
+F16,failed transfer,beneficiary not allowed,1,25.0
+F16,refund not showing up,reverted card payment,1,25.0
+F16,declined transfer,failed transfer,1,25.0
+F16,transfer not received by recipient,pending transfer,1,25.0
+F16,get physical card,change pin,1,25.0
+F16,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+F16,beneficiary not allowed,(not a label),1,25.0
+F16,visa or mastercard,supported cards and currencies,1,25.0
+F16,card about to expire,order physical card,1,25.0
+F16,why verify identity,unable to verify identity,1,25.0
+F16,contactless not working,order physical card,1,25.0
+F16,verify source of funds,verify my identity,1,25.0
+F16,declined cash withdrawal,wrong amount of cash received,1,25.0
+F16,wrong amount of cash received,declined cash withdrawal,1,25.0
+F16,topping up by card,top up by bank transfer charge,1,25.0
+F16,pending top up,top up failed,1,25.0
+F16,lost or stolen phone,(not a label),1,25.0
+F16,declined transfer,declined card payment,1,25.0
+Q8_0,pending transfer,transfer not received by recipient,2,50.0
+Q8_0,lost or stolen card,card arrival,1,25.0
+Q8_0,transfer fee charged,card payment fee charged,1,25.0
+Q8_0,compromised card,lost or stolen card,1,33.3
+Q8_0,pending card payment,pending transfer,1,25.0
+Q8_0,pending transfer,pending card payment,1,25.0
+Q8_0,cash withdrawal not recognised,card payment not recognised,1,25.0
+Q8_0,automatic top up,(not a label),1,25.0
+Q8_0,failed transfer,transfer not received by recipient,1,25.0
+Q8_0,pending card payment,transaction charged twice,1,25.0
+Q8_0,disposable card limits,(not a label),1,25.0
+Q8_0,failed transfer,beneficiary not allowed,1,25.0
+Q8_0,refund not showing up,reverted card payment,1,25.0
+Q8_0,declined transfer,failed transfer,1,25.0
+Q8_0,transfer not received by recipient,pending transfer,1,25.0
+Q8_0,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q8_0,beneficiary not allowed,(not a label),1,25.0
+Q8_0,visa or mastercard,supported cards and currencies,1,25.0
+Q8_0,card about to expire,order physical card,1,25.0
+Q8_0,why verify identity,unable to verify identity,1,25.0
+Q8_0,contactless not working,order physical card,1,25.0
+Q8_0,verify source of funds,verify my identity,1,25.0
+Q8_0,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q8_0,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q8_0,topping up by card,transfer into account,1,25.0
+Q8_0,pending top up,top up failed,1,25.0
+Q8_0,lost or stolen phone,(not a label),1,25.0
+Q8_0,declined transfer,declined card payment,1,25.0
+Q6_K,lost or stolen card,card arrival,1,25.0
+Q6_K,transfer fee charged,card payment fee charged,1,25.0
+Q6_K,compromised card,lost or stolen card,1,33.3
+Q6_K,pending transfer,transfer not received by recipient,1,25.0
+Q6_K,pending transfer,pending card payment,1,25.0
+Q6_K,cash withdrawal not recognised,card payment not recognised,1,25.0
+Q6_K,automatic top up,(not a label),1,25.0
+Q6_K,failed transfer,transfer not received by recipient,1,25.0
+Q6_K,pending card payment,transaction charged twice,1,25.0
+Q6_K,disposable card limits,(not a label),1,25.0
+Q6_K,get disposable virtual card,getting virtual card,1,25.0
+Q6_K,failed transfer,beneficiary not allowed,1,25.0
+Q6_K,refund not showing up,reverted card payment,1,25.0
+Q6_K,declined transfer,failed transfer,1,25.0
+Q6_K,change pin,get physical card,1,33.3
+Q6_K,transfer into account,top up by bank transfer charge,1,25.0
+Q6_K,transfer not received by recipient,pending transfer,1,25.0
+Q6_K,get physical card,change pin,1,25.0
+Q6_K,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q6_K,beneficiary not allowed,(not a label),1,25.0
+Q6_K,visa or mastercard,supported cards and currencies,1,25.0
+Q6_K,why verify identity,unable to verify identity,1,25.0
+Q6_K,contactless not working,order physical card,1,25.0
+Q6_K,verify source of funds,verify my identity,1,25.0
+Q6_K,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q6_K,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q6_K,topping up by card,transfer into account,1,25.0
+Q6_K,pending top up,top up failed,1,25.0
+Q6_K,exchange via app,receiving money,1,25.0
+Q6_K,declined transfer,declined card payment,1,25.0
+Q5_K_M,wrong exchange rate for cash withdrawal,cash withdrawal charge,2,50.0
+Q5_K_M,lost or stolen card,card arrival,1,25.0
+Q5_K_M,transfer fee charged,card payment fee charged,1,25.0
+Q5_K_M,compromised card,lost or stolen card,1,33.3
+Q5_K_M,pending transfer,balance not updated after bank transfer,1,25.0
+Q5_K_M,pending transfer,pending card payment,1,25.0
+Q5_K_M,cash withdrawal not recognised,card payment not recognised,1,25.0
+Q5_K_M,automatic top up,top up limits,1,25.0
+Q5_K_M,declined card payment,card not working,1,25.0
+Q5_K_M,failed transfer,transfer not received by recipient,1,25.0
+Q5_K_M,pending card payment,transaction charged twice,1,25.0
+Q5_K_M,disposable card limits,(not a label),1,25.0
+Q5_K_M,failed transfer,beneficiary not allowed,1,25.0
+Q5_K_M,disposable card limits,getting virtual card,1,25.0
+Q5_K_M,balance not updated after cheque or cash deposit,balance not updated after bank transfer,1,25.0
+Q5_K_M,declined transfer,failed transfer,1,25.0
+Q5_K_M,transfer into account,top up by bank transfer charge,1,25.0
+Q5_K_M,transfer not received by recipient,pending transfer,1,25.0
+Q5_K_M,beneficiary not allowed,(not a label),1,25.0
+Q5_K_M,visa or mastercard,supported cards and currencies,1,25.0
+Q5_K_M,why verify identity,unable to verify identity,1,25.0
+Q5_K_M,contactless not working,order physical card,1,25.0
+Q5_K_M,verify source of funds,verify my identity,1,25.0
+Q5_K_M,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q5_K_M,topping up by card,(not a label),1,25.0
+Q5_K_M,pending top up,top up failed,1,25.0
+Q5_K_M,lost or stolen phone,(not a label),1,25.0
+Q5_K_M,declined transfer,card not working,1,25.0
+Q4_K_M,apple pay or google pay,(not a label),2,50.0
+Q4_K_M,exchange via app,exchange rate,2,50.0
+Q4_K_M,lost or stolen card,card not working,1,25.0
+Q4_K_M,transfer fee charged,card payment fee charged,1,25.0
+Q4_K_M,compromised card,lost or stolen card,1,33.3
+Q4_K_M,pending transfer,balance not updated after bank transfer,1,25.0
+Q4_K_M,pending transfer,pending card payment,1,25.0
+Q4_K_M,cash withdrawal not recognised,card payment not recognised,1,25.0
+Q4_K_M,why verify identity,verify my identity,1,25.0
+Q4_K_M,automatic top up,top up limits,1,25.0
+Q4_K_M,declined card payment,card not working,1,25.0
+Q4_K_M,failed transfer,transfer not received by recipient,1,25.0
+Q4_K_M,pending card payment,transaction charged twice,1,25.0
+Q4_K_M,disposable card limits,top up limits,1,25.0
+Q4_K_M,failed transfer,beneficiary not allowed,1,25.0
+Q4_K_M,disposable card limits,getting virtual card,1,25.0
+Q4_K_M,refund not showing up,reverted card payment,1,25.0
+Q4_K_M,declined transfer,failed transfer,1,25.0
+Q4_K_M,receiving money,transfer into account,1,33.3
+Q4_K_M,change pin,get physical card,1,33.3
+Q4_K_M,visa or mastercard,card acceptance,1,25.0
+Q4_K_M,transfer not received by recipient,pending transfer,1,25.0
+Q4_K_M,get physical card,pin blocked,1,25.0
+Q4_K_M,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q4_K_M,beneficiary not allowed,(not a label),1,25.0
+Q4_K_M,visa or mastercard,supported cards and currencies,1,25.0
+Q4_K_M,card about to expire,order physical card,1,25.0
+Q4_K_M,why verify identity,unable to verify identity,1,25.0
+Q4_K_M,contactless not working,order physical card,1,25.0
+Q4_K_M,verify source of funds,verify my identity,1,25.0
+Q4_K_M,compromised card,card payment not recognised,1,33.3
+Q4_K_M,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q4_K_M,topping up by card,transfer into account,1,25.0
+Q4_K_M,pending top up,topping up by card,1,25.0
+Q4_K_M,lost or stolen phone,(not a label),1,25.0
+Q4_K_M,card arrival,card delivery estimate,1,25.0
+Q4_K_M,declined transfer,card not working,1,25.0
+Q4_K_M_imat,failed transfer,beneficiary not allowed,2,50.0
+Q4_K_M_imat,unable to verify identity,pin blocked,1,25.0
+Q4_K_M_imat,lost or stolen card,card arrival,1,25.0
+Q4_K_M_imat,transfer fee charged,card payment fee charged,1,25.0
+Q4_K_M_imat,compromised card,lost or stolen card,1,33.3
+Q4_K_M_imat,pending transfer,balance not updated after bank transfer,1,25.0
+Q4_K_M_imat,pending transfer,pending card payment,1,25.0
+Q4_K_M_imat,cash withdrawal not recognised,card payment not recognised,1,25.0
+Q4_K_M_imat,automatic top up,top up limits,1,25.0
+Q4_K_M_imat,apple pay or google pay,(not a label),1,25.0
+Q4_K_M_imat,declined card payment,card not working,1,25.0
+Q4_K_M_imat,failed transfer,transfer not received by recipient,1,25.0
+Q4_K_M_imat,pending card payment,transaction charged twice,1,25.0
+Q4_K_M_imat,disposable card limits,(not a label),1,25.0
+Q4_K_M_imat,get disposable virtual card,getting virtual card,1,25.0
+Q4_K_M_imat,disposable card limits,getting virtual card,1,25.0
+Q4_K_M_imat,refund not showing up,reverted card payment,1,25.0
+Q4_K_M_imat,declined transfer,failed transfer,1,25.0
+Q4_K_M_imat,transfer into account,top up by bank transfer charge,1,25.0
+Q4_K_M_imat,transfer not received by recipient,pending transfer,1,25.0
+Q4_K_M_imat,get physical card,pin blocked,1,25.0
+Q4_K_M_imat,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q4_K_M_imat,beneficiary not allowed,(not a label),1,25.0
+Q4_K_M_imat,visa or mastercard,supported cards and currencies,1,25.0
+Q4_K_M_imat,why verify identity,unable to verify identity,1,25.0
+Q4_K_M_imat,contactless not working,order physical card,1,25.0
+Q4_K_M_imat,verify source of funds,verify my identity,1,25.0
+Q4_K_M_imat,pending transfer,transfer not received by recipient,1,25.0
+Q4_K_M_imat,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q4_K_M_imat,exchange via app,exchange rate,1,25.0
+Q4_K_M_imat,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q4_K_M_imat,topping up by card,(not a label),1,25.0
+Q4_K_M_imat,pending top up,top up failed,1,25.0
+Q4_K_M_imat,exchange via app,receiving money,1,25.0
+Q4_K_M_imat,declined transfer,card not working,1,25.0
+Q3_K_M,terminate account,(not a label),3,75.0
+Q3_K_M,order physical card,country support,3,75.0
+Q3_K_M,verify source of funds,verify my identity,3,75.0
+Q3_K_M,exchange via app,exchange rate,3,75.0
+Q3_K_M,getting spare card,(not a label),2,50.0
+Q3_K_M,beneficiary not allowed,(not a label),2,50.0
+Q3_K_M,compromised card,lost or stolen card,2,66.7
+Q3_K_M,pending card payment,pending transfer,2,50.0
+Q3_K_M,pending transfer,transfer not received by recipient,2,50.0
+Q3_K_M,receiving money,transfer into account,2,66.7
+Q3_K_M,exchange charge,exchange rate,2,50.0
+Q3_K_M,top up by card charge,top up by bank transfer charge,2,50.0
+Q3_K_M,card payment wrong exchange rate,(not a label),2,50.0
+Q3_K_M,topping up by card,(not a label),2,50.0
+Q3_K_M,card delivery estimate,(not a label),2,50.0
+Q3_K_M,card not working,declined card payment,1,25.0
+Q3_K_M,card acceptance,country support,1,33.3
+Q3_K_M,pending cash withdrawal,declined cash withdrawal,1,25.0
+Q3_K_M,lost or stolen card,card swallowed,1,25.0
+Q3_K_M,transfer fee charged,card payment fee charged,1,25.0
+Q3_K_M,lost or stolen card,compromised card,1,25.0
+Q3_K_M,balance not updated after bank transfer,transfer not received by recipient,1,25.0
+Q3_K_M,card swallowed,(not a label),1,25.0
+Q3_K_M,card linking,pin blocked,1,33.3
+Q3_K_M,pending transfer,pending card payment,1,25.0
+Q3_K_M,cash withdrawal not recognised,cancel transfer,1,25.0
+Q3_K_M,card payment not recognised,compromised card,1,25.0
+Q3_K_M,lost or stolen card,lost or stolen phone,1,25.0
+Q3_K_M,automatic top up,(not a label),1,25.0
+Q3_K_M,cash withdrawal charge,wrong exchange rate for cash withdrawal,1,25.0
+Q3_K_M,card payment wrong exchange rate,wrong exchange rate for cash withdrawal,1,25.0
+Q3_K_M,failed transfer,transfer not received by recipient,1,25.0
+Q3_K_M,pending card payment,refund not showing up,1,25.0
+Q3_K_M,country support,(not a label),1,33.3
+Q3_K_M,disposable card limits,(not a label),1,25.0
+Q3_K_M,pending cash withdrawal,balance not updated after bank transfer,1,25.0
+Q3_K_M,balance not updated after cheque or cash deposit,balance not updated after bank transfer,1,25.0
+Q3_K_M,declined transfer,transfer not received by recipient,1,25.0
+Q3_K_M,card payment not recognised,direct debit payment not recognised,1,25.0
+Q3_K_M,apple pay or google pay,(not a label),1,25.0
+Q3_K_M,visa or mastercard,card acceptance,1,25.0
+Q3_K_M,order physical card,card acceptance,1,25.0
+Q3_K_M,declined card payment,pending card payment,1,25.0
+Q3_K_M,transfer not received by recipient,pending transfer,1,25.0
+Q3_K_M,get physical card,change pin,1,25.0
+Q3_K_M,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q3_K_M,top up by bank transfer charge,transfer into account,1,25.0
+Q3_K_M,visa or mastercard,supported cards and currencies,1,25.0
+Q3_K_M,unable to verify identity,(not a label),1,25.0
+Q3_K_M,cash withdrawal not recognised,(not a label),1,25.0
+Q3_K_M,reverted card payment,(not a label),1,25.0
+Q3_K_M,card about to expire,order physical card,1,25.0
+Q3_K_M,why verify identity,unable to verify identity,1,25.0
+Q3_K_M,receiving money,(not a label),1,33.3
+Q3_K_M,contactless not working,order physical card,1,25.0
+Q3_K_M,request refund,(not a label),1,25.0
+Q3_K_M,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q3_K_M,exchange via app,fiat currency support,1,25.0
+Q3_K_M,cash withdrawal charge,(not a label),1,25.0
+Q3_K_M,reverted card payment,declined card payment,1,25.0
+Q3_K_M,beneficiary not allowed,transfer not received by recipient,1,25.0
+Q3_K_M,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q3_K_M,topping up by card,transfer into account,1,25.0
+Q3_K_M,card delivery estimate,card arrival,1,25.0
+Q3_K_M,pending top up,top up failed,1,25.0
+Q3_K_M,lost or stolen phone,transfer into account,1,25.0
+Q3_K_M,pending transfer,(not a label),1,25.0
+Q3_K_M,declined transfer,declined card payment,1,25.0
+Q3_K_M_imat,pending transfer,transfer not received by recipient,2,50.0
+Q3_K_M_imat,apple pay or google pay,(not a label),2,50.0
+Q3_K_M_imat,card arrival,card delivery estimate,2,50.0
+Q3_K_M_imat,lost or stolen card,card arrival,1,25.0
+Q3_K_M_imat,transfer fee charged,card payment fee charged,1,25.0
+Q3_K_M_imat,compromised card,lost or stolen card,1,33.3
+Q3_K_M_imat,pending transfer,pending card payment,1,25.0
+Q3_K_M_imat,cash withdrawal not recognised,direct debit payment not recognised,1,25.0
+Q3_K_M_imat,why verify identity,verify my identity,1,25.0
+Q3_K_M_imat,automatic top up,top up limits,1,25.0
+Q3_K_M_imat,declined card payment,card not working,1,25.0
+Q3_K_M_imat,failed transfer,transfer not received by recipient,1,25.0
+Q3_K_M_imat,pending card payment,transaction charged twice,1,25.0
+Q3_K_M_imat,disposable card limits,top up limits,1,25.0
+Q3_K_M_imat,get disposable virtual card,getting virtual card,1,25.0
+Q3_K_M_imat,failed transfer,beneficiary not allowed,1,25.0
+Q3_K_M_imat,declined transfer,failed transfer,1,25.0
+Q3_K_M_imat,receiving money,transfer into account,1,33.3
+Q3_K_M_imat,failed transfer,(not a label),1,25.0
+Q3_K_M_imat,declined card payment,pending card payment,1,25.0
+Q3_K_M_imat,get physical card,change pin,1,25.0
+Q3_K_M_imat,wrong exchange rate for cash withdrawal,cash withdrawal charge,1,25.0
+Q3_K_M_imat,beneficiary not allowed,(not a label),1,25.0
+Q3_K_M_imat,visa or mastercard,supported cards and currencies,1,25.0
+Q3_K_M_imat,card payment wrong exchange rate,wrong exchange rate for cash withdrawal,1,25.0
+Q3_K_M_imat,card about to expire,order physical card,1,25.0
+Q3_K_M_imat,why verify identity,unable to verify identity,1,25.0
+Q3_K_M_imat,contactless not working,order physical card,1,25.0
+Q3_K_M_imat,verify source of funds,verify my identity,1,25.0
+Q3_K_M_imat,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q3_K_M_imat,exchange via app,(not a label),1,25.0
+Q3_K_M_imat,wrong amount of cash received,declined cash withdrawal,1,25.0
+Q3_K_M_imat,topping up by card,transfer into account,1,25.0
+Q3_K_M_imat,pending top up,top up failed,1,25.0
+Q3_K_M_imat,lost or stolen phone,transfer into account,1,25.0
+Q3_K_M_imat,exchange via app,exchange rate,1,25.0
+Q3_K_M_imat,declined transfer,card not working,1,25.0
+Q2_K,request refund,(not a label),4,100.0
+Q2_K,unable to verify identity,(not a label),4,100.0
+Q2_K,get physical card,(not a label),4,100.0
+Q2_K,age limit,(not a label),4,100.0
+Q2_K,top up limits,(not a label),4,100.0
+Q2_K,top up by cash or cheque,(not a label),4,100.0
+Q2_K,declined transfer,(not a label),4,100.0
+Q2_K,activate my card,(not a label),4,100.0
+Q2_K,passcode forgotten,(not a label),4,100.0
+Q2_K,top up reverted,(not a label),4,100.0
+Q2_K,card not working,(not a label),4,100.0
+Q2_K,top up by bank transfer charge,(not a label),4,100.0
+Q2_K,pending cash withdrawal,(not a label),4,100.0
+Q2_K,top up by card charge,(not a label),4,100.0
+Q2_K,why verify identity,(not a label),4,100.0
+Q2_K,supported cards and currencies,(not a label),4,100.0
+Q2_K,get disposable virtual card,(not a label),4,100.0
+Q2_K,lost or stolen card,(not a label),4,100.0
+Q2_K,cash withdrawal charge,(not a label),4,100.0
+Q2_K,direct debit payment not recognised,(not a label),4,100.0
+Q2_K,transfer fee charged,(not a label),4,100.0
+Q2_K,declined cash withdrawal,(not a label),4,100.0
+Q2_K,card about to expire,(not a label),4,100.0
+Q2_K,virtual card not working,(not a label),4,100.0
+Q2_K,wrong amount of cash received,(not a label),4,100.0
+Q2_K,getting spare card,(not a label),4,100.0
+Q2_K,beneficiary not allowed,(not a label),4,100.0
+Q2_K,balance not updated after bank transfer,(not a label),4,100.0
+Q2_K,terminate account,(not a label),4,100.0
+Q2_K,edit personal details,(not a label),4,100.0
+Q2_K,card arrival,(not a label),4,100.0
+Q2_K,card swallowed,(not a label),4,100.0
+Q2_K,contactless not working,(not a label),4,100.0
+Q2_K,visa or mastercard,(not a label),4,100.0
+Q2_K,card payment fee charged,(not a label),4,100.0
+Q2_K,top up failed,(not a label),4,100.0
+Q2_K,pending card payment,(not a label),4,100.0
+Q2_K,fiat currency support,(not a label),4,100.0
+Q2_K,wrong exchange rate for cash withdrawal,(not a label),4,100.0
+Q2_K,verify top up,(not a label),4,100.0
+Q2_K,pending transfer,(not a label),4,100.0
+Q2_K,order physical card,(not a label),4,100.0
+Q2_K,balance not updated after cheque or cash deposit,(not a label),4,100.0
+Q2_K,automatic top up,(not a label),4,100.0
+Q2_K,transfer not received by recipient,(not a label),4,100.0
+Q2_K,pending top up,(not a label),4,100.0
+Q2_K,exchange rate,(not a label),4,100.0
+Q2_K,cash withdrawal not recognised,(not a label),4,100.0
+Q2_K,card payment not recognised,(not a label),4,100.0
+Q2_K,exchange charge,(not a label),4,100.0
+Q2_K,disposable card limits,(not a label),4,100.0
+Q2_K,card payment wrong exchange rate,(not a label),4,100.0
+Q2_K,apple pay or google pay,(not a label),4,100.0
+Q2_K,declined card payment,(not a label),4,100.0
+Q2_K,cancel transfer,(not a label),4,100.0
+Q2_K,verify source of funds,(not a label),4,100.0
+Q2_K,failed transfer,(not a label),4,100.0
+Q2_K,exchange via app,(not a label),4,100.0
+Q2_K,transfer timing,(not a label),4,100.0
+Q2_K,transaction charged twice,(not a label),4,100.0
+Q2_K,reverted card payment,(not a label),4,100.0
+Q2_K,lost or stolen phone,(not a label),4,100.0
+Q2_K,transfer into account,(not a label),4,100.0
+Q2_K,extra charge on statement,(not a label),4,100.0
+Q2_K,verify my identity,(not a label),4,100.0
+Q2_K,refund not showing up,(not a label),4,100.0
+Q2_K,getting virtual card,(not a label),4,100.0
+Q2_K,card delivery estimate,(not a label),4,100.0
+Q2_K,topping up by card,(not a label),4,100.0
+Q2_K,pin blocked,(not a label),3,100.0
+Q2_K,card acceptance,(not a label),3,100.0
+Q2_K,atm support,(not a label),3,100.0
+Q2_K,compromised card,(not a label),3,100.0
+Q2_K,country support,(not a label),3,100.0
+Q2_K,card linking,(not a label),3,100.0
+Q2_K,change pin,(not a label),3,100.0
+Q2_K,receiving money,(not a label),3,100.0
+Q2_K_imat,top up by card charge,(not a label),4,100.0
+Q2_K_imat,edit personal details,(not a label),4,100.0
+Q2_K_imat,order physical card,(not a label),4,100.0
+Q2_K_imat,apple pay or google pay,(not a label),4,100.0
+Q2_K_imat,exchange via app,exchange rate,4,100.0
+Q2_K_imat,lost or stolen phone,(not a label),4,100.0
+Q2_K_imat,request refund,(not a label),3,75.0
+Q2_K_imat,get physical card,(not a label),3,75.0
+Q2_K_imat,top up by bank transfer charge,(not a label),3,75.0
+Q2_K_imat,get disposable virtual card,(not a label),3,75.0
+Q2_K_imat,lost or stolen card,(not a label),3,75.0
+Q2_K_imat,getting spare card,(not a label),3,75.0
+Q2_K_imat,automatic top up,(not a label),3,75.0
+Q2_K_imat,topping up by card,(not a label),3,75.0
+Q2_K_imat,age limit,(not a label),2,50.0
+Q2_K_imat,activate my card,(not a label),2,50.0
+Q2_K_imat,atm support,(not a label),2,66.7
+Q2_K_imat,compromised card,(not a label),2,66.7
+Q2_K_imat,visa or mastercard,(not a label),2,50.0
+Q2_K_imat,country support,(not a label),2,66.7
+Q2_K_imat,balance not updated after cheque or cash deposit,(not a label),2,50.0
+Q2_K_imat,top up by cash or cheque,(not a label),2,50.0
+Q2_K_imat,disposable card limits,(not a label),2,50.0
+Q2_K_imat,extra charge on statement,card payment fee charged,2,50.0
+Q2_K_imat,refund not showing up,(not a label),2,50.0
+Q2_K_imat,supported cards and currencies,(not a label),2,50.0
+Q2_K_imat,card delivery estimate,(not a label),2,50.0
+Q2_K_imat,card payment wrong exchange rate,(not a label),2,50.0
+Q2_K_imat,transfer not received by recipient,(not a label),2,50.0
+Q2_K_imat,pending top up,top up failed,2,50.0
+Q2_K_imat,unable to verify identity,passcode forgotten,1,25.0
+Q2_K_imat,transfer fee charged,card payment fee charged,1,25.0
+Q2_K_imat,balance not updated after bank transfer,(not a label),1,25.0
+Q2_K_imat,pending card payment,(not a label),1,25.0
+Q2_K_imat,fiat currency support,exchange rate,1,25.0
+Q2_K_imat,top up reverted,(not a label),1,25.0
+Q2_K_imat,verify top up,(not a label),1,25.0
+Q2_K_imat,pending transfer,(not a label),1,25.0
+Q2_K_imat,pending transfer,pending card payment,1,25.0
+Q2_K_imat,cash withdrawal not recognised,(not a label),1,25.0
+Q2_K_imat,card payment not recognised,compromised card,1,25.0
+Q2_K_imat,declined card payment,(not a label),1,25.0
+Q2_K_imat,pending card payment,refund not showing up,1,25.0
+Q2_K_imat,get disposable virtual card,getting virtual card,1,25.0
+Q2_K_imat,transfer into account,(not a label),1,25.0
+Q2_K_imat,virtual card not working,reverted card payment,1,25.0
+Q2_K_imat,verify my identity,(not a label),1,25.0
+Q2_K_imat,fiat currency support,(not a label),1,25.0
+Q2_K_imat,balance not updated after cheque or cash deposit,balance not updated after bank transfer,1,25.0
+Q2_K_imat,declined transfer,failed transfer,1,25.0
+Q2_K_imat,card payment not recognised,refund not showing up,1,25.0
+Q2_K_imat,change pin,pin blocked,1,33.3
+Q2_K_imat,transaction charged twice,(not a label),1,25.0
+Q2_K_imat,balance not updated after bank transfer,transfer not received by recipient,1,25.0
+Q2_K_imat,declined card payment,reverted card payment,1,25.0
+Q2_K_imat,transfer not received by recipient,pending transfer,1,25.0
+Q2_K_imat,get physical card,pin blocked,1,25.0
+Q2_K_imat,top up reverted,top up failed,1,25.0
+Q2_K_imat,topping up by card,transfer into account,1,25.0
+Q2_K_imat,wrong exchange rate for cash withdrawal,(not a label),1,25.0
+Q2_K_imat,exchange charge,(not a label),1,25.0
+Q2_K_imat,beneficiary not allowed,(not a label),1,25.0
+Q2_K_imat,visa or mastercard,supported cards and currencies,1,25.0
+Q2_K_imat,verify top up,verify source of funds,1,25.0
+Q2_K_imat,exchange charge,exchange rate,1,25.0
+Q2_K_imat,reverted card payment,(not a label),1,25.0
+Q2_K_imat,card about to expire,(not a label),1,25.0
+Q2_K_imat,receiving money,(not a label),1,33.3
+Q2_K_imat,card arrival,card delivery estimate,1,25.0
+Q2_K_imat,contactless not working,top up by card charge,1,25.0
+Q2_K_imat,pending transfer,transfer timing,1,25.0
+Q2_K_imat,transfer fee charged,(not a label),1,25.0
+Q2_K_imat,declined cash withdrawal,wrong amount of cash received,1,25.0
+Q2_K_imat,cash withdrawal charge,card payment fee charged,1,25.0
+Q2_K_imat,beneficiary not allowed,failed transfer,1,25.0
+Q2_K_imat,getting virtual card,(not a label),1,25.0
+Q2_K_imat,automatic top up,top up limits,1,25.0
+Q2_K_imat,declined transfer,(not a label),1,25.0

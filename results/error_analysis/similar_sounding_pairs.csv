@@ -1,0 +1,36 @@
+﻿intent_a,intent_b,errors_pooled
+pending top up,top up failed,6
+automatic top up,top up limits,5
+verify my identity,why verify identity,2
+declined card payment,pending card payment,1
+automatic top up,pending top up,0
+automatic top up,top up failed,0
+automatic top up,top up reverted,0
+card payment not recognised,pending card payment,0
+card payment not recognised,reverted card payment,0
+card not working,virtual card not working,0
+automatic top up,verify top up,0
+cash withdrawal charge,declined cash withdrawal,0
+cash withdrawal charge,pending cash withdrawal,0
+cash withdrawal not recognised,declined cash withdrawal,0
+cash withdrawal not recognised,pending cash withdrawal,0
+declined card payment,reverted card payment,0
+declined cash withdrawal,pending cash withdrawal,0
+cash withdrawal charge,cash withdrawal not recognised,0
+card payment not recognised,declined card payment,0
+getting spare card,getting virtual card,0
+get physical card,order physical card,0
+lost or stolen card,lost or stolen phone,0
+getting virtual card,virtual card not working,0
+pending top up,top up limits,0
+pending top up,top up reverted,0
+pending top up,verify top up,0
+pending card payment,reverted card payment,0
+top up by bank transfer charge,top up by card charge,0
+top up failed,top up limits,0
+top up failed,verify top up,0
+top up failed,top up reverted,0
+top up limits,top up reverted,0
+top up limits,verify top up,0
+top up reverted,verify top up,0
+unable to verify identity,verify my identity,0

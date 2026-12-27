@@ -1,0 +1,52 @@
+﻿intent,n_queries,first_failing_level
+activate my card,4,none down to Q3_K_M
+age limit,4,none down to Q3_K_M
+apple pay or google pay,4,Q4_K_M
+atm support,3,none down to Q3_K_M
+balance not updated after bank transfer,4,Q3_K_M
+balance not updated after cheque or cash deposit,4,Q5_K_M
+cancel transfer,4,none down to Q3_K_M
+card acceptance,3,Q3_K_M
+card arrival,4,Q4_K_M
+card delivery estimate,4,Q3_K_M
+card linking,3,Q3_K_M
+card not working,4,Q3_K_M
+card payment fee charged,4,none down to Q3_K_M
+card payment not recognised,4,Q3_K_M
+card payment wrong exchange rate,4,Q3_K_M
+card swallowed,4,Q3_K_M
+cash withdrawal charge,4,Q3_K_M
+change pin,3,Q6_K
+country support,3,Q3_K_M
+declined card payment,4,Q5_K_M
+direct debit payment not recognised,4,none down to Q3_K_M
+edit personal details,4,none down to Q3_K_M
+exchange charge,4,Q3_K_M
+exchange rate,4,none down to Q3_K_M
+exchange via app,4,Q6_K
+extra charge on statement,4,none down to Q3_K_M
+fiat currency support,4,none down to Q3_K_M
+getting spare card,4,Q3_K_M
+getting virtual card,4,none down to Q3_K_M
+order physical card,4,Q3_K_M
+passcode forgotten,4,none down to Q3_K_M
+pending cash withdrawal,4,Q3_K_M
+pin blocked,3,none down to Q3_K_M
+receiving money,3,Q4_K_M
+request refund,4,Q3_K_M
+reverted card payment,4,Q3_K_M
+supported cards and currencies,4,none down to Q3_K_M
+terminate account,4,Q3_K_M
+top up by bank transfer charge,4,Q3_K_M
+top up by card charge,4,Q3_K_M
+top up by cash or cheque,4,none down to Q3_K_M
+top up failed,4,none down to Q3_K_M
+top up limits,4,none down to Q3_K_M
+top up reverted,4,none down to Q3_K_M
+transaction charged twice,4,none down to Q3_K_M
+transfer into account,4,Q6_K
+transfer timing,4,none down to Q3_K_M
+unable to verify identity,4,Q3_K_M
+verify my identity,4,none down to Q3_K_M
+verify top up,4,none down to Q3_K_M
+virtual card not working,4,none down to Q3_K_M

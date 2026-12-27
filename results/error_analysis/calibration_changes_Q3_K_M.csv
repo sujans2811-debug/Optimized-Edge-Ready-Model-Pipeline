@@ -1,0 +1,64 @@
+﻿id,query,true,Q3_K_M_answer,Q3_K_M_imat_answer,effect
+12,How can I resolve a problem where my card won't go through at all?,card not working,declined card payment,card not working,fixed
+14,Where can the card be used?,card acceptance,country support,card acceptance,fixed
+15,"Hey, my card was declined at an ATM in the city centre theatre. My account says the transaction is pending, though. I didn't get the money, though, so what does that mean?",pending cash withdrawal,declined cash withdrawal,pending cash withdrawal,fixed
+29,Can I purchase extra non-virtual cards?,getting spare card,getting spare cards,getting spare card,fixed
+32,How do I deal with a stolen card?,lost or stolen card,compromised card,lost or stolen card,fixed
+33,Can I transfer money to a beneficiery?,beneficiary not allowed,beneficiary transfer,beneficiary not allowed,fixed
+34,"Could you please check one of my transfer which i made few hours ago from my UK bank account, as its not showing yet.",balance not updated after bank transfer,transfer not received by recipient,balance not updated after bank transfer,fixed
+35,Please close my account. I am unsatisfied with your service.,terminate account,terminate my account,terminate account,fixed
+40,ATM still has my card,card swallowed,card not recognised,card swallowed,fixed
+51,How long does an item I bought show as pending?,pending card payment,pending transfer,pending card payment,fixed
+65,Where can my card be delivered?,order physical card,country support,order physical card,fixed
+69,"Hello, I found the card I misplaced and I need to reactive it, how do I do that?",card linking,pin blocked,card linking,fixed
+79,Can you freeze my account?  I just saw there are transactions on my account that I don't recognize.  How can I fix this?,card payment not recognised,compromised card,card payment not recognised,fixed
+80,Do I need to verify my identity to use my account?,why verify identity,why verify identity,verify my identity,broken
+81,Can you freeze my card it was stolen,lost or stolen card,lost or stolen phone,lost or stolen card,fixed
+82,May I have another card?,getting spare card,get more cards,getting spare card,fixed
+85,I got a fee for an ATM withdrawal.,cash withdrawal charge,wrong exchange rate for cash withdrawal,cash withdrawal charge,fixed
+88,"The exchange rate given to me wasn't correct, after i purchased an item",card payment wrong exchange rate,wrong exchange rate for cash withdrawal,card payment wrong exchange rate,fixed
+89,I can't top up my account using my American Express with Apple Pay.,apple pay or google pay,apple pay or google pay,apple pay not working,broken
+92,"My card was rejected at the store for some reason, can you look into this for me?",declined card payment,declined card payment,card not working,broken
+97,What is a pending payment?,pending card payment,pending transfer,pending card payment,fixed
+99,I need the source of my funds verified. How do I do this?,verify source of funds,verify my identity,verify source of funds,fixed
+110,What countries do you do business in?,country support,country of residence,country support,fixed
+111,How do I exchange my GBP to AUD?,exchange via app,exchange rate,exchange via app,fixed
+117,Can i get a single use virtual card,get disposable virtual card,get disposable virtual card,getting virtual card,broken
+119,How can my friend send me money?,receiving money,transfer into account,receiving money,fixed
+122,Where can you deliver cards?,order physical card,country support,order physical card,fixed
+123,Is my pending cash withdrawal processed?,pending cash withdrawal,balance not updated after bank transfer,pending cash withdrawal,fixed
+125,My transfer will not go through.,failed transfer,failed transfer,beneficiary not allowed,broken
+128,Are there any extra hidden fees for exchanging currencies?,exchange charge,exchange rate,exchange charge,fixed
+149,The balance on my account wasn't updated after I made a depost.,balance not updated after cheque or cash deposit,balance not updated after bank transfer,balance not updated after cheque or cash deposit,fixed
+153,Are there fees for adding money using an international card,top up by card charge,top up by bank transfer charge,top up by card charge,fixed
+158,Payment i did not do,card payment not recognised,direct debit payment not recognised,card payment not recognised,fixed
+161,I need your help in deleting my account.,terminate account,terminate my account,terminate account,fixed
+167,Am I able to choose my card?,visa or mastercard,card acceptance,visa or mastercard,fixed
+169,Is a non-electronic card available as well,order physical card,card acceptance,order physical card,fixed
+180,"Hi, I'm buying a flat and I'm trying to get my mortgage to go though. Every time I check I simply get an error message. Is there any way you can help me get this money transferred over. Thanks!",failed transfer,failed transfer,transfer error,broken
+186,Im waiting for my transaction to go through.,transfer not received by recipient,pending transfer,transfer not received by recipient,fixed
+188,Where are cards delivered to?,order physical card,country support,order physical card,fixed
+200,Do you do SWIFT transfers?,top up by bank transfer charge,transfer into account,top up by bank transfer charge,fixed
+215,I can not get the app to know it is me.,unable to verify identity,biometric authentication,unable to verify identity,fixed
+221,"How much is a cross currency exchange, and can I check to see if I have any discounts available?",exchange charge,exchange rate,exchange charge,fixed
+222,I need to validate the source of my funds.,verify source of funds,verify my identity,verify source of funds,fixed
+228,"It looks like someone else withdrew cash from my account, can you help?",cash withdrawal not recognised,wrong recipient for cash withdrawal,cash withdrawal not recognised,fixed
+229,I bought something and the money appeared back into my account? Why?,reverted card payment,balance reverted,reverted card payment?,fixed
+232,Will my friend be able to top off my account?,topping up by card,topping up,topping up by card,fixed
+235,How do i get my salary in the account?,receiving money,receiving my salary,receiving money,fixed
+237,I've been waiting longer than expected for my card.,card arrival,card arrival,card delivery estimate,broken
+242,What do I need to do to get a refund?,request refund,Refund request,request refund,fixed
+248,Will I be charged if I use European bank card for top up?,top up by card charge,top up by bank transfer charge,top up by card charge,fixed
+252,When are cards delivered?,card delivery estimate,order delivery estimate,card delivery estimate,fixed
+253,Can am I able to exchange currencies?,exchange via app,fiat currency support,exchange via app,fixed
+258,Using an ATM caused me to incur an additional fee. Why?,cash withdrawal charge,wrong cash machine,cash withdrawal charge,fixed
+259,My credit card cancelled a payment for a purchase.,reverted card payment,declined card payment,reverted card payment?,fixed
+260,Why isn't my transfer going through? I get a message saying it's not possible. I've had no issues in the past.,beneficiary not allowed,transfer not received by recipient,beneficiary not allowed,fixed
+262,May I choose when it's delivered?,card delivery estimate,estimated delivery date,card delivery estimate,fixed
+263,Can I give my friends access to my account so they can top it up for me?,topping up by card,top up,topping up by card,fixed
+265,I think my child used my card while I wasn't home.,compromised card,lost or stolen card,compromised card,fixed
+272,How long will it take for the card to arrive?,card delivery estimate,card arrival,card delivery estimate,fixed
+279,"I have been waiting longer than expected for my bank card, could you provide information on when it will arrive?",card arrival,card arrival,card delivery estimate,broken
+285,How long does a transfer stay pending?,pending transfer,transfer still pending,pending transfer,fixed
+292,"please delete my account, your services are not up to par.",terminate account,terminate my account,terminate account,fixed
+297,I bought something overseas and the wrong exchange rate is on my statement.,card payment wrong exchange rate,wrong exchange rate,card payment wrong exchange rate,fixed

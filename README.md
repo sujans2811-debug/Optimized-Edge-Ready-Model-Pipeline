@@ -87,6 +87,8 @@ All numbers come from `results/` and were produced by the scripts in this repo.
 | `error_analysis_extras.py` | Closest-spelling test and check of the test labels |
 | `grammar_eval.py` | Forced-label test (`--no-grammar` for the matching normal run); runs on Windows, Linux and Termux |
 | `app.py`, `test_app.py` | Laptop demo (Gradio web page) and its tests |
+| `playrupee/`, `playrupee.bat` | Payment simulator with the model as its help desk: `server.py` (web server and model), `bank.py` (ledger), `intents.py` (reply for each label), `static/` (page), `test_bank.py` |
+| `android/`, `.github/workflows/android.yml` | Android app: starts llama-server and Playrupee inside the app and shows the page; built into an APK on GitHub Actions |
 | `phone_demo.py` | Phone demo in Termux: type a question, get the intent |
 | `results/training_log.csv` | Fine-tuning accuracies |
 | `results/ablations.csv` | LoRA rank experiment |
@@ -114,6 +116,28 @@ Android phone (Termux: `pkg install llama-cpp python`, `pip install requests`), 
 ```
 python phone_demo.py --model edge_pipeline-Q4_K_M.gguf --threads 4
 ```
+
+## Playrupee: the model inside a payments app
+
+![Playrupee](figures/playrupee.png)
+
+A payment simulator with a help desk. Make payments that go through, get stuck, fail or charge twice, then say what went wrong in your own words.
+
+1. The fine-tuned model (Q4_K_M) reads the message and returns one of 77 labels. That is all it does.
+2. The app finds the matching payment in its SQLite ledger, writes the reply and offers a button such as Refund or Cancel. Nothing changes until it is pressed.
+3. If the model is less than 50% sure, the app asks again instead of answering. On the 300 test questions this holds back 8 wrong answers and 5 right ones (90.6% right on the 287 it answers). The 50% cut-off was chosen on these same questions.
+
+Windows: double-click `playrupee.bat`. Anywhere else, including Termux on Android (needs only `requests`):
+```
+python playrupee/server.py --model edge_pipeline-Q4_K_M.gguf --threads 4
+```
+Then open http://127.0.0.1:8000. No real money or bank is involved.
+
+### Android app (APK)
+
+`android/` turns Playrupee into a phone app. The APK carries llama-server (built for arm64 from llama.cpp b13726), Python (Chaquopy) and the same `playrupee/` files, and opens the same page full screen. No Termux needed. The model is not in the APK: on first start the app asks for `edge_pipeline-Q4_K_M.gguf` and copies it in once.
+
+The APK is built by GitHub Actions (`.github/workflows/android.yml`) on every push that changes the app. Download it from the Actions tab, under the latest "Android APK" run, artifact "Playrupee-apk".
 
 ## Model files
 

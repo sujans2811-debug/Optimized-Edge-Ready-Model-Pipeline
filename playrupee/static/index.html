@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14284B">
+<title>Playrupee, a payment simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FFC22E'/%3E%3Cpath d='M9 8h14M9 13h14M10 8c9 0 9 10 0 10l9 7' fill='none' stroke='%2314284B' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-tab="pay">
+<header class="top">
+  <h1>Playrupee</h1>
+  <p>Payment simulator. No real money.</p>
+  <button class="plain" id="reset" type="button">Reset</button>
+</header>
+
+<main>
+  <section class="pay" data-view="pay" aria-label="Make a payment">
+    <form id="payform" autocomplete="off">
+      <div class="stubs" role="radiogroup" aria-label="Kind of payment" id="kinds"></div>
+      <div class="note" id="note">
+        <svg class="waves" id="waves" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 400"></svg>
+        <div class="seal" id="seal" aria-hidden="true"></div>
+        <div class="face">
+          <label class="who"><span id="whoword">To</span>
+            <select id="party"></select>
+          </label>
+          <label class="amount"><span class="sr">Amount in rupees</span><b aria-hidden="true">₹</b><input id="amount" inputmode="numeric" maxlength="8" value="1,250"></label>
+          <p class="words" id="words"></p>
+          <p class="held">Balance <strong id="balance"></strong></p>
+        </div>
+        <p class="stamp" id="stamp" aria-hidden="true"></p>
+      </div>
+      <div class="fate">
+        <fieldset>
+          <legend>What should happen to it?</legend>
+          <div id="outcomes"></div>
+        </fieldset>
+        <button class="go" id="paybtn" type="submit"></button>
+      </div>
+      <p class="say" id="payerr" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="book" data-view="book" aria-labelledby="bookh">
+    <div class="bookhead">
+      <h2 id="bookh">Activity</h2>
+      <div class="card" id="card"></div>
+    </div>
+    <ol id="ledger"></ol>
+  </section>
+
+  <section class="desk" data-view="desk" aria-labelledby="deskh">
+    <div class="deskhead">
+      <h2 id="deskh">Something wrong? Say it in your own words.</h2>
+      <p id="modelline"></p>
+    </div>
+    <div class="talk" id="talk" role="log" aria-live="polite" tabindex="0" aria-label="Help conversation"></div>
+    <div class="tries" id="tries"></div>
+    <form id="askform" autocomplete="off">
+      <label class="sr" for="question">What happened?</label>
+      <input id="question" maxlength="400" placeholder="The shop charged me two times">
+      <button type="submit" id="askbtn">Ask</button>
+    </form>
+    <p class="say" id="askerr" role="alert"></p>
+  </section>
+
+  <section class="wall" data-view="wall" aria-labelledby="wallh">
+    <div class="wallhead">
+      <h2 id="wallh">The model has 77 possible answers</h2>
+      <p id="wallsay"></p>
+    </div>
+    <div id="topics"></div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" data-go="pay" aria-current="true">Pay</button>
+  <button type="button" data-go="book">Activity</button>
+  <button type="button" data-go="desk">Help</button>
+  <button type="button" data-go="wall">Model</button>
+</nav>
+
+<dialog id="sure">
+  <form method="dialog">
+    <h2>Reset the simulator?</h2>
+    <p>This clears every payment and message, and puts the starting balance back.</p>
+    <div><button value="no" class="plain">Keep everything</button><button value="yes" class="go">Reset</button></div>
+  </form>
+</dialog>
+<p class="sr" id="live" aria-live="polite"></p>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

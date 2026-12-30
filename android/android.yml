@@ -1,0 +1,72 @@
+# Builds the Playrupee APK on GitHub's servers.
+# Open the repo's Actions tab, pick the latest "Android APK" run and download "Playrupee-apk".
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android/**"
+      - "playrupee/**"
+      - "app.py"
+      - "config.py"
+      - ".github/workflows/android.yml"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Reuse llama-server from an earlier run
+        id: llama
+        uses: actions/cache@v4
+        with:
+          path: llama-server-android
+          key: llama-server-b13726-arm64-v1
+
+      # Same llama.cpp version as the laptop tests. Linked statically, so it needs nothing else on the phone.
+      - name: Build llama-server for Android (arm64)
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch b13726 https://github.com/ggml-org/llama.cpp
+          FLAGS="-march=armv8.2-a+dotprod+fp16"
+          cmake -S llama.cpp -B build \
+            -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_static \
+            -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+            -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF \
+            -DCMAKE_C_FLAGS="$FLAGS" -DCMAKE_CXX_FLAGS="$FLAGS"
+          cmake --build build --target llama-server -j 4
+          mkdir -p llama-server-android
+          $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip \
+            -o llama-server-android/libllama_server.so build/bin/llama-server
+
+      - name: Put llama-server into the app
+        run: |
+          file llama-server-android/libllama_server.so
+          readelf -d llama-server-android/libllama_server.so | grep NEEDED
+          mkdir -p android/app/src/main/jniLibs/arm64-v8a
+          cp llama-server-android/libllama_server.so android/app/src/main/jniLibs/arm64-v8a/
+
+      - name: Build the APK
+        run: gradle -p android assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Playrupee-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error

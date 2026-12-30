@@ -1,0 +1,5 @@
+variant,device,soc,cores,ram_gb,threads,size_mib,pp64_tok_s,pp64_sd,tg32_tok_s,tg32_sd,reps
+Q4_K_M,CPH2717 (Android; Termux),MediaTek MT6897,8,7.3,4,1054.6,76.22,7.99,21.07,1.03,5
+Q4_K_M,CPH2717 (Android; Termux),MediaTek MT6897,8,7.3,6,1054.6,60.63,1.67,17.21,0.27,5
+Q4_K_M,CPH2717 (Android; Termux),MediaTek MT6897,8,7.3,8,1054.6,43.41,12.03,11.94,0.92,5
+Q3_K_M_imat,CPH2717 (Android; Termux),MediaTek MT6897,8,7.3,4,890.34,28.30,0.60,17.95,0.50,5

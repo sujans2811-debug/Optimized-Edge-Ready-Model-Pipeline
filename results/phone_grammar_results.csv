@@ -1,0 +1,3 @@
+variant,mode,n_eval,plain_accuracy,plain_not_a_label,accuracy,seconds_per_query,threads,timestamp
+Q3_K_M_imat,grammar,300,,,0.8667,2.811,4,2026-12-30T12:51:04
+Q4_K_M,grammar,300,,,0.8867,0.945,4,2026-12-30T12:55:55

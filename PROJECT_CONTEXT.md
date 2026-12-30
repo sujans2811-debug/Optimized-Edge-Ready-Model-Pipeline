@@ -119,9 +119,22 @@ Only steps 2–4 need a GPU.
 |---|---|---|---|
 | **A** | GPU | Main fine-tuned model (steps 2–5) | `merged_16bit/` folder to D |
 | **B** | GPU | Extra training runs (ablations) | `ablations.csv` + 2 charts |
-| **C** | CPU | Dataset + scoring code + error analysis (step 1, contract) | `config.py`, `train.jsonl`, `eval.jsonl` |
+| **C** | CPU | Dataset + scoring code (step 1, contract) | `config.py`, `train.jsonl`, `eval.jsonl` |
 | **D** | CPU | Quantization + speed + accuracy tests (steps 6–9) | GGUF files, `results.csv` |
 | **E** | CPU | Charts, demo, phone deployment, report and slides (steps 10–12) | Figures, Gradio app, slides |
+| **F** | CPU | Error analysis | `results/error_analysis/`, error analysis report |
+
+### Who did what (final, 30 December 2026)
+
+| Work | Done by | Main output |
+|---|---|---|
+| Main fine-tuned model, seed repeats | Person A | `train_A.py`, `results/training_log.csv` |
+| LoRA rank experiment | Sujan (Person B) | `train_B.py`, `results/ablations.csv`, report |
+| Dataset, scoring code, locked test set | Person C | `config.py`, `data/` |
+| Quantization (F16, Q8_0, Q4_K_M), speed and accuracy tests | Sujan (Person D) | `quant_eval.py`, `results/results.csv`, report |
+| Extended quantization: 10 levels, imatrix calibration, perplexity | Sahana | `predictions/laptop2/`, report |
+| Error analysis, forced-label test, prompt-caching fix | Sujan (Person F) | `results/error_analysis/`, report |
+| Laptop demo, phone demo, phone test (Android) | Sujan (Person E) | `app.py`, `phone_demo.py`, `predictions/phone/`, report |
 
 ### Person A — main model
 1. Install Unsloth, run a 20-step test training on 200 samples, confirm VRAM stays under 5 GB.
@@ -148,7 +161,7 @@ B's work never blocks anyone. A's work does.
 2. Build `train.jsonl` and `eval.jsonl` and give them to A by hour 2.5.
 3. Test `score()` on 10 hand-made cases, including extra spaces and capital letters.
 4. Lock the eval set.
-5. Error analysis: confusion matrix, 10 most-confused intents, whether quantization hurts some intents more.
+5. (Moved to Person F.)
 6. Prepare the text file D needs for perplexity tests.
 7. Write the method, dataset and evaluation sections of the report.
 

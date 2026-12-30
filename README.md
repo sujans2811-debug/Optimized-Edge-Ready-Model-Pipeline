@@ -2,9 +2,9 @@
 
 **Fine-tune → Quantization (INT8) → Speed / Size / Accuracy comparison → Demo**
 
-We fine-tuned a small language model, Qwen3-1.7B, to classify banking customer queries into 77 intents, then compressed it to 8-bit and 4-bit so it runs on an ordinary CPU with no GPU and no internet. Every model version was measured on size, CPU speed and accuracy against the same locked test set.
+We fine-tuned a small language model, Qwen3-1.7B, to classify banking customer queries into 77 intents, then compressed it to between 8 and 2 bits so it runs on an ordinary CPU with no GPU and no internet, on laptops and on an Android phone. Every model version was measured on size, CPU speed and accuracy against the same locked test set, and its mistakes were analysed.
 
-## Results so far
+## Results
 
 ### Fine-tuning (GPU, accuracy on 300 held-out queries)
 
@@ -44,7 +44,30 @@ We fine-tuned a small language model, Qwen3-1.7B, to classify banking customer q
 - Below 4-bit, files get smaller but not faster.
 - F16, Q8_0 and Q4_K_M were also run on laptop 1 (AMD Ryzen 7); accuracy matched to within one question.
 
-Recommended edge model: **Q4_K_M calibrated** (88.00%, 1.1 GB). Smallest usable: **Q3_K_M calibrated** (86.67%, 940 MB). Full details in `reports/Extended quantization report.docx`.
+Recommended edge model: **Q4_K_M calibrated** (88.00%, 1.1 GB), with forced labels. Smallest usable: **Q3_K_M calibrated** (86.67%, 940 MB). Full details in `reports/Extended quantization report.docx`.
+
+### Error analysis
+
+- Almost every error is a mix-up between intents that mean nearly the same thing, mostly transfers (pending, failed and declined transfer are the hardest intents). Quantization adds more of these near misses but no new kinds of error.
+- Calibration won back 53 of the 59 answers that plain 3-bit had lost against F16.
+- 22 test questions are wrong in every usable version. In 6 of them the dataset label itself looks wrong; correcting them would lift F16 from 89.67% to 91.67%.
+- **Forced labels:** a llama.cpp grammar that only lets the model write one of the 77 labels fixes invented labels at no speed cost. Same laptop: F16 89.67% → 90.00%, Q4_K_M 87.00% → 88.00%, Q3_K_M calibrated 86.67% → 87.33%. No correct answer was broken.
+- **Measurement fix:** llama-server's prompt caching made answers depend on the previous question, adding about ±1 point of noise. It is now turned off in every script.
+
+Details: `reports/Error analysis report.docx`.
+
+### Real-device test (Android phone)
+
+Phone: CPH2717, MediaTek MT6897, 8 cores, 7.3 GB RAM. llama.cpp in Termux, CPU only, 4 threads, airplane mode. Forced labels on.
+
+| Model | Size | Prompt speed (pp64) | Generation speed (tg32) | Time per question | Accuracy |
+|---|---|---|---|---|---|
+| Q4_K_M | 1,055 MiB | 76.2 tok/s | 21.1 tok/s | 0.94 s | 88.67% |
+| Q3_K_M calibrated | 890 MiB | 28.3 tok/s | 18.0 tok/s | 2.81 s | 86.67% |
+
+- The model runs fully offline on the phone with laptop-level accuracy (within 2 questions of the same file on a laptop; the difference comes from ARM vs x86 arithmetic on close calls).
+- On the phone 4 threads is fastest (6 threads: 17.2 tok/s, 8 threads: 11.9 tok/s), because extra threads land on the slow cores.
+- On ARM, Q4_K_M beats Q3_K_M on speed and accuracy, so 3-bit only pays off where 1 GB does not fit.
 
 All numbers come from `results/` and were produced by the scripts in this repo.
 
@@ -59,20 +82,38 @@ All numbers come from `results/` and were produced by the scripts in this repo.
 | `train_A.py` | Fine-tuning script (main model and seed repeats) |
 | `train_B.py` | LoRA rank experiment |
 | `quant_eval.py` | Size, CPU speed, accuracy and perplexity for each quantized GGUF file |
-| `error_analysis.py` | Confused intents and differences between model variants |
+| `error_analysis.py` | Early confusion check (Person C) |
+| `error_analysis_report.py` | Full error analysis: tables in `results/error_analysis/`, charts in `figures/error_analysis/` |
+| `error_analysis_extras.py` | Closest-spelling test and check of the test labels |
+| `grammar_eval.py` | Forced-label test (`--no-grammar` for the matching normal run); runs on Windows, Linux and Termux |
+| `app.py`, `test_app.py` | Laptop demo (Gradio web page) and its tests |
+| `phone_demo.py` | Phone demo in Termux: type a question, get the intent |
 | `results/training_log.csv` | Fine-tuning accuracies |
 | `results/ablations.csv` | LoRA rank experiment |
+| `results/error_analysis/` | Error analysis tables, label check, forced-label results |
+| `results/phone_bench.csv`, `results/phone_grammar_results.csv` | Phone speed and accuracy |
 | `results/results.csv` | Quantization: size, speed, accuracy and perplexity per variant, device and thread count. For laptop 2, use `laptop2-cpu` rows for accuracy and perplexity and `laptop2-cpu-final` rows (5-run averages) for speed |
 | `data/calib.txt` | Calibration text for `llama-imatrix` (3,000 training examples, no test data) |
-| `predictions/` | Every model's answer to every test query. `baseline`, `train4k_*` and `full_*` are from fine-tuning (GPU); `F16`, `Q8_0` and `Q4_K_M` are the quantized GGUF files on laptop 1 (CPU); `laptop2/` holds all 10 quantized variants on laptop 2 |
+| `predictions/` | Every model's answer to every test query. `baseline`, `train4k_*` and `full_*` are from fine-tuning (GPU); `F16`, `Q8_0` and `Q4_K_M` are the quantized GGUF files on laptop 1 (CPU); `laptop2/` holds all 10 quantized variants on laptop 2; `plain_local/` and `grammar/` are the forced-label test on laptop 1; `phone/` is the phone |
 | `notebooks/edge_ready_pipeline.ipynb` | The whole pipeline as one Colab notebook |
-| `reports/` | Fine-tuning, LoRA rank experiment, quantization and extended quantization reports |
+| `reports/` | Fine-tuning, LoRA rank experiment, quantization, extended quantization, error analysis and device test reports |
 | `PROJECT_CONTEXT.md` | Project plan, fixed technical choices and team roles |
 | `docs/` | Hand-over notes between team members |
 
 ## Tools
 
-Unsloth, Hugging Face Transformers, TRL and PEFT for fine-tuning (QLoRA, 4-bit base model with LoRA adapters); llama.cpp for GGUF conversion, quantization and CPU inference; pandas for results. Hardware: RTX 3050 and RTX 4060 laptop GPUs for training; laptop CPUs for every speed test.
+Unsloth, Hugging Face Transformers, TRL and PEFT for fine-tuning (QLoRA, 4-bit base model with LoRA adapters); llama.cpp for GGUF conversion, quantization and CPU inference; pandas and matplotlib for results; Gradio for the demo; Termux for the phone. Hardware: RTX 3050 and RTX 4060 laptop GPUs for training; laptop CPUs and an Android phone for speed tests.
+
+## Run the demo
+
+Laptop (needs `pip install gradio requests` and the llama.cpp CPU build):
+```
+python app.py --model path\to\edge_pipeline-Q4_K_M.gguf --llama-server path\to\llama-server.exe
+```
+Android phone (Termux: `pkg install llama-cpp python`, `pip install requests`), with `config.py`, `app.py`, `phone_demo.py`, `data/eval.jsonl` and the model in one folder:
+```
+python phone_demo.py --model edge_pipeline-Q4_K_M.gguf --threads 4
+```
 
 ## Model files
 
@@ -87,5 +128,5 @@ banking77 (PolyAI), from Hugging Face: `PolyAI/banking77`.
 ## Data and scoring notes
 
 - Run `python lock_eval.py check` before any evaluation to confirm `data/eval.jsonl` is unchanged.
-- Accuracy is exact match after `config.normalize()`, greedy decoding, at most 12 new tokens.
+- Accuracy is exact match after `config.normalize()`, greedy decoding, at most 12 new tokens (16 in `grammar_eval.py`). Prompt caching is off in every script.
 - Known open issue: `normalize()` marks a correct answer wrong if the output starts with a blank line. Proposed fix: add `.strip()` before `.split("\n")[0]`. No current result was affected: no answer in `predictions/` starts with a blank line or contains a thinking block.

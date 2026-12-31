@@ -32,7 +32,7 @@ from collections import defaultdict, deque
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 import app as demo  # noqa: E402  the team's demo: starts llama-server, builds the label grammar
-from bank import Bank, BankError, OUTCOMES, PAYEES  # noqa: E402
+from bank import Bank, BankError, FEES, MAX_AMOUNT, MAX_CASH, OUTCOMES, PAYEES  # noqa: E402
 from config import build_prompt, normalize  # noqa: E402
 from intents import INTENTS, TOPICS  # noqa: E402
 
@@ -44,6 +44,7 @@ STATIC = {"/": ("index.html", "text/html; charset=utf-8"),
           "/anek-ext.woff2": ("anek-ext.woff2", "font/woff2")}
 MAX_QUESTION = 400
 QUESTIONS_PER_MINUTE = 12  # per visitor; each question costs CPU time on this computer
+MAX_WAITING = 8  # questions being read or queued, from everyone together
 SESSION = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 
 
@@ -79,6 +80,7 @@ class Reader:
 def make_handler(bank, reader, origins):
     recent = defaultdict(deque)  # visitor -> times of their latest questions
     recent_lock = threading.Lock()
+    places = threading.BoundedSemaphore(MAX_WAITING)
 
     def too_fast(session):
         now = time.time()
@@ -89,6 +91,9 @@ def make_handler(bank, reader, origins):
             if len(q) >= QUESTIONS_PER_MINUTE:
                 return True
             q.append(now)
+            if len(recent) > 2000:  # forget visitors who have gone quiet
+                for sid in [s for s, times in recent.items() if not times or times[-1] < now - 60]:
+                    del recent[sid]
             return False
 
     class Handler(BaseHTTPRequestHandler):
@@ -129,7 +134,8 @@ def make_handler(bank, reader, origins):
                 name, kind = STATIC[path]
                 return self.send(200, (HERE / "static" / name).read_bytes(), kind)
             if path == "/api/setup":
-                return self.send(200, {"payees": PAYEES, "outcomes": OUTCOMES, "model": reader.name,
+                return self.send(200, {"payees": PAYEES, "outcomes": OUTCOMES, "model": reader.name, "fees": FEES,
+                                       "limits": {"any": MAX_AMOUNT, "cash": MAX_CASH},
                                        "topics": {t: list(v) for t, v in TOPICS.items()}})
             if path == "/api/state":
                 return self.send(200, bank.state(self.session()))
@@ -167,11 +173,16 @@ def make_handler(bank, reader, origins):
                     raise BankError(f"Keep it under {MAX_QUESTION} characters.")
                 if too_fast(sid):
                     raise BankError("That's a lot of questions at once. Wait a minute, then ask again.")
-                bank.answer(question, *reader.read(question), sid)
+                if not places.acquire(blocking=False):
+                    raise BankError("The help desk is busy right now. Ask again in a few seconds.")
+                try:
+                    reading = reader.read(question)
+                finally:
+                    places.release()
+                bank.answer(question, *reading, sid)
                 return {}
             if path == "/api/action":
-                bank.act(str(d.get("action")), d.get("payment"), sid)
-                return {}
+                return {"said": bank.act(str(d.get("action")), d.get("payment"), sid, d.get("chat") is not False)}
             if path == "/api/reset":
                 bank.reset(sid)
                 return {}

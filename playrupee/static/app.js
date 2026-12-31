@@ -43,16 +43,10 @@ const SESSION = (() => {
 let setup, state, kind = "send", outcome = "ok", busy = false;
 const partyFor = {};
 
-// ---------- automatic outcomes: problems turn up at random, for any kind of payment
-// A payment after a problem goes through, and there are never more than two good ones in a row.
-let run = { good: 0, last: "" };
-try { run = JSON.parse(localStorage.getItem("playrupee-run")) || run; } catch {}
-function saveRun(next) { run = next; try { localStorage.setItem("playrupee-run", JSON.stringify(next)); } catch {} }
-function autoOutcome() {
-  if (run.good < 1 || (run.good < 2 && Math.random() < .4)) return "ok";
-  const bad = setup.outcomes[kind].filter(o => o !== "ok" && o !== run.last);
-  return bad[Math.floor(Math.random() * bad.length)];
-}
+// Each kind of payment keeps its own amount, so switching to Withdraw never leaves one a machine can't pay out.
+const amounts = { send: 1250, shop: 340, cash: 2000, topup: 5000 };
+
+// ---------- choosing the outcome yourself. Otherwise the server decides ("auto"), problems included.
 function setManual(on) { $("manual").checked = on; $("choices").hidden = !on; }
 $("manual").addEventListener("change", e => setManual(e.target.checked));
 
@@ -84,6 +78,13 @@ async function api(path, body) {
   }
   if (!r.ok) throw new Error(data.error);
   return data;
+}
+const clock = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
+function when(p) {
+  const at = new Date(p.created * 1000), d = day.format(at), now = Date.now();
+  const name = d === day.format(now) ? "Today" : d === day.format(now - 864e5) ? "Yesterday" : d;
+  return `${name}, ${clock.format(at).toLowerCase()}`;
 }
 function inWords(n) {
   const ones = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
@@ -165,12 +166,28 @@ function showComposer() {
   $("whoword").textContent = KIND[kind].word;
   $("party").replaceChildren(...setup.payees[kind].map(p => el("option", { textContent: p })));
   if (partyFor[kind]) $("party").value = partyFor[kind];
+  $("amount").value = amounts[kind] ? amounts[kind].toLocaleString("en-IN") : "";
   radios($("outcomes"), "outcome", setup.outcomes[kind].map(o => [o, OUTCOME[o]]), outcome, v => { outcome = v; });
   drawNote();
 }
 const payLabel = () => amount() ? `${KIND[kind].verb} ₹${amount().toLocaleString("en-IN")}` : KIND[kind].verb;
+function drawCost() {
+  const n = amount() * 100, box = $("cost"), rule = setup.fees?.[kind]?.[$("party").value];
+  box.className = "cost";
+  box.textContent = "";
+  if (!n || !rule || !state) return;
+  const fee = rule[0] + Math.round(n * rule[1]), over = text => { box.className = "cost over"; box.textContent = text; };
+  if (n > setup.limits.any) return over("The most you can move at once is ₹1,00,000");
+  if (kind === "cash" && n > setup.limits.cash) return over("Machines pay out at most ₹20,000 at a time");
+  if (kind === "cash" && n % 10000) return over("Machines pay out in ₹100 notes");
+  if (kind === "topup") box.textContent = fee ? `Fee ${rupees(fee)}, you get ${rupees(n - fee)}` : "No fee";
+  else if (n + fee > state.account.balance) over(`${rupees(n + fee)} is more than your balance`);
+  else box.textContent = fee ? `Fee ${rupees(fee)}, total ${rupees(n + fee)}` : "No fee";
+}
 function drawNote() {
   const n = amount();
+  amounts[kind] = n;
+  drawCost();
   $("words").textContent = n ? inWords(n) : "Type an amount";
   $("paybtn").textContent = busy ? "Processing…" : payLabel();
   $("seal").replaceChildren(rosette({ kind, party: $("party").value, amount: n * 100 }, true));
@@ -194,14 +211,14 @@ $("payform").addEventListener("submit", async e => {
   if (busy) return;
   busy = $("paybtn").disabled = true;
   $("payerr").textContent = "";
-  const manual = $("manual").checked, result = manual ? outcome : autoOutcome();
+  const result = $("manual").checked ? outcome : "auto";
   $("paybtn").textContent = "Processing…";
+  $("kinds").inert = $("note").inert = true;  // what is being paid can't change halfway
   $("stamp").classList.remove("on");
   try {
     // A short wait, as a real payment would have.
     const [s] = await Promise.all([api("/api/pay", { kind, party: $("party").value, amount: amount() * 100, outcome: result }),
       new Promise(done => setTimeout(done, 900))]);
-    if (!manual) saveRun(result === "ok" ? { good: run.good + 1, last: run.last } : { good: 0, last: result });
     const p = s.payments.find(x => x.id === s.paid);
     show(s, p.id);
     $("seal").replaceChildren(rosette(p, true, p.status));
@@ -216,14 +233,15 @@ $("payform").addEventListener("submit", async e => {
     }
   } catch (err) { $("payerr").textContent = err.message; }
   $("paybtn").textContent = payLabel();
+  $("kinds").inert = $("note").inert = false;
   busy = $("paybtn").disabled = false;
 });
 
 // ---------- buttons the app offers
 function actionName(a, p) {
   return {
-    cancel: p?.kind === "send" ? "Cancel transfer" : "Cancel payment", settle: "Let it finish", retry: "Try again",
-    refund: p ? `Refund ${rupees(p.amount + p.fee)}` : "Refund", claim: "Claim missing cash", freeze: "Freeze card",
+    cancel: p?.kind === "send" ? "Cancel transfer" : "Cancel payment", settle: "Check status", retry: "Try again",
+    refund: p ? `Refund ${rupees(p.amount + p.fee)}` : "Refund", dispute: "Dispute payment", claim: p?.missing ? `Claim ${rupees(p.missing)}` : "Claim missing cash", freeze: "Freeze card",
     unfreeze: "Unfreeze card", replace: "Order new card", virtual: "Create virtual card", pin: "Reset PIN",
     contactless: "Turn on contactless", autotopup: state.account.autotopup ? "Turn off automatic top up" : "Turn on automatic top up",
     go_topup: "Open top up",
@@ -234,25 +252,55 @@ async function act(action, p, button) {
   if (action === "go_topup") { choose("topup"); go("pay"); $("amount").focus(); return; }
   button.disabled = true;
   try {
-    const s = await api("/api/action", { action, payment: p?.id ?? null });
+    const chat = !!button.closest(".desk"), s = await api("/api/action", { action, payment: p?.id ?? null, chat });
     show(s, p?.id);
-    $("live").textContent = s.messages.at(-1).text;
+    if (chat) $("live").textContent = s.said; else toast(s.said);
   } catch (err) { button.disabled = false; $(button.closest(".desk") ? "askerr" : "payerr").textContent = err.message; }
 }
 
 // ---------- drawing the page from the server's state
+const CARD = { active: "Card active", frozen: "Card frozen", swallowed: "Card kept by a machine", arriving: "New card on its way" };
+let timer;
 function show(s, fresh) {
+  if (state) tell(state, s, fresh);
   state = s;
   const a = s.account;
   $("balance").textContent = rupees(a.balance);
+  drawCost();
+  clearTimeout(timer);  // look again when the next pending thing is due
+  if (s.next) timer = setTimeout(refresh, s.next * 1000 + 400);
   $("card").replaceChildren(
-    a.card === "active" ? el("span", { textContent: "Card active" }) : el("span", { className: "off", textContent: `Card ${a.card}` }),
-    actionButton(a.card === "active" ? "freeze" : a.card === "frozen" ? "unfreeze" : "replace"));
+    el("span", { className: ["active", "arriving"].includes(a.card) ? "" : "off", textContent: CARD[a.card] || a.card }),
+    ...(a.card === "arriving" ? [] : [actionButton(a.card === "active" ? "freeze" : a.card === "frozen" ? "unfreeze" : "replace")]));
   $("ledger").replaceChildren(...s.payments.map(p => row(p, p.id === fresh)));
   showTalk();
   showTries();
   showWall();
   showScore();
+}
+async function refresh() {
+  if (busy) { timer = setTimeout(refresh, 1500); return; }
+  try { const s = await api("/api/state"); if (!busy) show(s); } catch { timer = setTimeout(refresh, 15000); }
+}
+// Says what finished on its own since the last look, the way a bank app notifies you.
+function tell(old, s, fresh) {
+  const was = new Map(old.payments.map(p => [p.id, p])), news = [];
+  for (const p of s.payments) {
+    const q = was.get(p.id);
+    if (!q || q.status === p.status || p.id === fresh) continue;
+    if (p.status === "refunded") news.push(`${p.party} returned ${rupees(p.amount + p.fee)}.`);
+    else if (p.status === "done") news.push(p.kind === "send" ? `${rupees(p.amount)} has reached ${p.party}.`
+      : p.kind === "shop" ? `${p.party} confirmed your ${rupees(p.amount)} payment.` : `${rupees(p.amount - p.fee)} has joined your balance.`);
+  }
+  if (old.account.card === "arriving" && s.account.card === "active") news.push("Your new card has arrived.");
+  if (news.length) toast(news.length > 2 ? `${news.length} pending payments have finished.` : [...new Set(news)].join(" "));
+}
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("on"), 7000);
 }
 const modelLine = () => {
   const name = setup.model.replace(/\.gguf$/, "");
@@ -270,11 +318,14 @@ function showScore() {
 }
 function row(p, fresh) {
   const plus = p.kind === "topup" || p.kind === "in";
-  const parts = [p.when + (p.fee ? `, ${rupees(p.fee)} fee` : "")];
-  if (p.tags.includes("dup")) parts.push("second charge");
-  if (p.tags.includes("short")) parts.push("machine paid out less");
+  const has = t => p.tags.split(" ").includes(t), parts = [when(p) + (p.fee ? `, ${rupees(p.fee)} fee` : "")];
+  if (has("dup")) parts.push("second charge");
+  if (has("short")) parts.push(`machine paid out ${rupees(p.amount - p.missing)}`);
+  if (has("claimed")) parts.push(`${rupees(p.missing)} claimed back`);
+  if (has("disputed")) parts.push("refund asked for");
+  if (has("auto")) parts.push("automatic");
   if (p.reason) parts.push(p.reason);
-  if (["refunded", "cancelled"].includes(p.status) || /\b(retried|claimed)\b/.test(p.tags)) parts.push("✓ Resolved");
+  if (["refunded", "cancelled"].includes(p.status) || has("resolved") || has("claimed")) parts.push("✓ Resolved");
   const li = el("li", { className: "row" + (fresh ? " fresh" : ""), "data-kind": p.kind },
     el("div", { className: "chip" }, rosette(p, false, p.status)),
     el("div", {}, el("strong", { textContent: p.party }),
@@ -299,7 +350,7 @@ function showTalk() {
       el("b", { textContent: m.intent }), el("span", { textContent: `${percent(m)}, ${m.seconds.toFixed(1)}\u00a0s` })));
     box.append(el("p", { textContent: m.text }));
     if (p && m.intent) box.append(el("div", { className: "slip", "data-kind": p.kind }, el("div", { className: "chip" }, rosette(p, false, p.status)),
-      el("div", {}, el("b", { textContent: p.party }), el("br"), `${STATUS[p.status]}, ${p.when}`), el("span", { className: "big", textContent: rupees(p.amount) })));
+      el("div", {}, el("b", { textContent: p.party }), el("br"), `${STATUS[p.status]}, ${when(p)}`), el("span", { className: "big", textContent: rupees(p.amount) })));
     const buttons = m.actions.map(x => actionButton(x, p));
     if (m.scenario) buttons.push(el("button", { type: "button", textContent: "Set one up", on: () => { choose(...m.scenario); go("pay"); $("paybtn").focus(); } }));
     if (buttons.length) box.append(el("div", { className: "acts" }, ...buttons));
@@ -308,15 +359,15 @@ function showTalk() {
   $("talk").scrollTop = $("talk").scrollHeight;
 }
 function showTries() {
-  const asked = new Set(state.messages.filter(m => m.role === "you").map(m => m.text)), out = [];
+  const asked = new Map(state.messages.filter(m => m.role === "you").map(m => [m.text, m.created])), out = [];
   for (const p of state.payments) {
-    if (p.tags.split(" ").includes("retried")) continue;
+    if (/\b(retried|resolved)\b/.test(p.tags)) continue;
     const tag = ["dup", "short", "swallowed"].find(t => p.tags.split(" ").includes(t));
     const f = TRY[`${p.kind}:${tag || p.status}`];
-    if (f && !out.includes(f(p))) out.push(f(p));
+    if (f && !out.includes(f(p)) && !(asked.get(f(p)) > p.created)) out.push(f(p));  // asked before this payment doesn't count
   }
   const most = state.messages.length ? 2 : 4;
-  $("tries").replaceChildren(...[...out, ...ALWAYS].filter(t => !asked.has(t)).slice(0, most)
+  $("tries").replaceChildren(...[...out, ...ALWAYS.filter(t => !asked.has(t))].slice(0, most)
     .map(t => el("button", { type: "button", textContent: t, on: () => ask(t) })));
 }
 function showWall() {
@@ -356,7 +407,7 @@ async function ask(text) {
   try {
     show(await api("/api/ask", { text }));
     $("question").value = "";
-  } catch (err) { show(state); $("question").value = text; $("askerr").textContent = err.message; }
+  } catch (err) { if (state) show(state); $("question").value = text; $("askerr").textContent = err.message; }
   busy = $("askbtn").disabled = false;
 }
 $("askform").addEventListener("submit", e => { e.preventDefault(); ask($("question").value); });
@@ -373,16 +424,25 @@ $("reset").addEventListener("click", () => $("sure").showModal());
 $("sure").addEventListener("close", async () => {
   if ($("sure").returnValue !== "yes") return;
   $("sure").returnValue = "";
-  try { show(await api("/api/reset", {})); saveRun({ good: 0, last: "" }); drawNote(); } catch (err) { $("payerr").textContent = err.message; }
+  try { const s = await api("/api/reset", {}); state = null; show(s); drawNote(); } catch (err) { $("payerr").textContent = err.message; }
 });
 
-(async () => {
+// ---------- start, and keep trying while the server is away
+async function start() {
   try {
-    drawWaves();
     setup = await api("/api/setup");
+    const s = await api("/api/state");
     $("modelline").textContent = modelLine();
     radios($("kinds"), "kind", Object.keys(KIND).map(k => [k, KIND[k].name]), kind, v => choose(v));
     showComposer();
-    show(await api("/api/state"));
-  } catch (err) { $("payerr").textContent = err.message; }
-})();
+    show(s);
+    $("paybtn").disabled = $("askbtn").disabled = false;
+  } catch (err) {
+    $("payerr").textContent = `${err.message} This page keeps trying on its own.`;
+    setTimeout(start, 10000);
+  }
+}
+drawWaves();
+$("paybtn").textContent = "Connecting…";
+$("paybtn").disabled = $("askbtn").disabled = true;
+start();

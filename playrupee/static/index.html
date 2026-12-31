@@ -28,6 +28,7 @@
           </label>
           <label class="amount"><span class="sr">Amount in rupees</span><b aria-hidden="true">₹</b><input id="amount" inputmode="numeric" maxlength="8" value="1,250"></label>
           <p class="words" id="words"></p>
+          <p class="cost" id="cost"></p>
           <p class="held">Balance <strong id="balance"></strong></p>
         </div>
         <p class="stamp" id="stamp" aria-hidden="true"></p>
@@ -92,6 +93,7 @@
     <div><button value="no" class="plain">Keep everything</button><button value="yes" class="go">Reset</button></div>
   </form>
 </dialog>
+<p class="toast" id="toast" role="status"></p>
 <p class="sr" id="live" aria-live="polite"></p>
 <script src="/config.js"></script>
 <script src="/app.js"></script>

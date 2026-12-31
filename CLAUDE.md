@@ -56,16 +56,20 @@ All responses are JSON. Every POST returns the full new state (`account`, `payme
 
 | Call | Body | Notes |
 |---|---|---|
-| `GET /api/setup` | | `payees`, `outcomes` per kind, `topics` (the 77 labels grouped), `model` (file name) |
-| `GET /api/state` | | `account`: balance (paise), card (active, frozen, swallowed), contactless, autotopup, virtual |
-| `POST /api/pay` | `kind`, `party`, `amount` (paise, integer), `outcome` | kinds: send, shop, cash, topup |
+| `GET /api/setup` | | `payees`, `outcomes` per kind, `topics` (the 77 labels grouped), `model` (file name), `fees` (per kind and payee: flat paise, share), `limits` |
+| `GET /api/state` | | `account`: balance (paise), card (active, frozen, swallowed, arriving), contactless, autotopup, virtual |
+| `POST /api/pay` | `kind`, `party`, `amount` (paise, integer), `outcome` | kinds: send, shop, cash, topup. Outcome `auto` lets the server decide, problems included; naming one forces it |
 | `POST /api/ask` | `text` (at most 400 characters) | Takes 0.3 to 1 s on the model. At most 12 per minute per visitor |
-| `POST /api/action` | `action`, `payment` (id or null) | Actions: cancel, settle, retry, refund, claim, freeze, unfreeze, replace, virtual, pin, contactless, autotopup |
+| `POST /api/action` | `action`, `payment` (id or null), `chat` (false if pressed outside the help desk) | Also returns `said`, the result in words. Actions: cancel, settle, retry, refund, dispute, claim, freeze, unfreeze, replace, virtual, pin, contactless, autotopup |
 | `POST /api/reset` | `{}` | Resets this visitor only |
 
-Each payment has `kind`, `party`, `amount`, `fee`, `status` (done, pending, failed, declined, cancelled, refunded, reversed), `reason`, `tags` (space-separated: fee, dup, short, swallowed, retried, claimed, auto), `when` (text such as "2 hours ago") and `actions` (buttons valid now). Each message has `role` (you or app), `text`, and for app replies `intent`, `sure` (0 to 1), `seconds`, `unsure`, `topic`, `actions`, `scenario` and `payment`.
+Each payment has `kind`, `party`, `amount`, `fee`, `status` (done, pending, failed, declined, cancelled, refunded, reversed), `reason`, `tags` (space-separated: fee, dup, short, swallowed, retried, resolved, claimed, disputed, blocked, nomoney, nocard, auto), `created` and `due` (Unix seconds; the page shows Indian time) and `actions` (buttons valid now). Each message has `role` (you or app), `text`, and for app replies `intent`, `sure` (0 to 1), `seconds`, `unsure`, `topic`, `actions`, `scenario` and `payment`.
+
+State also has `next`: seconds until something finishes on its own (a stuck payment, a dispute, a card in the post), or null. The page asks for the state again then and shows a notification. Times are at the top of bank.py.
 
 ## Rules
+
+- A reply must match the payment's real cause and what has already happened. Causes are explained in `_advice` in bank.py, card and account wording in `_facts`, and problems already dealt with in `AFTERWARDS` in intents.py. A button is only offered when pressing it can work.
 
 - The model is a classifier. Never ask it to write text, and never add a chat model. Replies come from `intents.py`.
 - Don't change the prompt in `config.py` or the request settings in `server.py` (temperature 0, the grammar that forces one of the 77 labels, `cache_prompt: False`). The measured accuracy depends on them: about 88% on the test set.

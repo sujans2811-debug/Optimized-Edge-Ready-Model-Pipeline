@@ -31,6 +31,9 @@ MAX_AMOUNT = 100_000_00
 # Below this the app asks again instead of answering. On the 300 test questions 0.5 holds back
 # 8 wrong labels and 5 right ones, and stops it answering things that aren't about banking.
 SURE = 0.5
+# A less sure reading still counts when the person names a payment that really has that problem
+# ("It won't let me send money to Kabir" while Kabir's transfer is blocked): the ledger backs it up.
+SURE_WITH_PAYMENT = 0.3
 MAX_PAYMENTS, MAX_MESSAGES = 300, 400  # per visitor, so a public link can't fill the disk
 FORGET_AFTER = 14 * 86400  # visitors not seen for two weeks are removed
 
@@ -345,7 +348,8 @@ class Bank:
                      and (not tag or tag in p["tags"].split())]
             hits.append(found)
         best = max((p for h in hits for p in h), key=named, default=None)
-        if best and named(best):
+        self._named = bool(best and named(best))
+        if self._named:
             return best
         return next((h[0] for h in hits if h), None)
 
@@ -356,7 +360,9 @@ class Bank:
             self._use(session)
             if self._count("messages") >= MAX_MESSAGES:
                 raise BankError("This practice conversation is full. Press Reset to start again.")
-            if sure is not None and sure < SURE:
+            p = self._find(specs, question) if sure is not None and sure < SURE else None
+            backed = p is not None and self._named and sure >= SURE_WITH_PAYMENT
+            if sure is not None and sure < SURE and not backed:
                 self._say("you", question)
                 self._say("app", "I'm not sure what you need. Say which payment or card it is about, and what went wrong.",
                           intent, sure, seconds)
@@ -389,7 +395,7 @@ class Bank:
                 p["when"] = ago(p["created"])
                 p["actions"] = [a for a in ("settle", "cancel", "retry", "refund", "claim") if self.allowed(a, p, acc)]
             for m in messages:
-                m["unsure"] = m["sure"] is not None and m["sure"] < SURE
+                m["unsure"] = m["sure"] is not None and m["sure"] < SURE and m["text"].startswith("I'm not sure")
                 m["actions"], m["scenario"] = [], None
                 if m["intent"]:
                     topic, _, _, _, acts, scenario = INTENTS[m["intent"]]

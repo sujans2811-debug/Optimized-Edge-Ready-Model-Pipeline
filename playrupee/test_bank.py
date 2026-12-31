@@ -85,6 +85,16 @@ class BankTests(unittest.TestCase):
         self.b.reset(b)
         self.assertEqual(len(self.b.state(a)["messages"]), 2)
 
+    def test_less_sure_reading_counts_when_the_named_payment_backs_it(self):
+        self.b.pay("send", "Kabir Shetty", 50000, "blocked")
+        self.b.answer("It won't let me send money to Kabir", "beneficiary not allowed", .48, .1)
+        self.assertIn("Kabir Shetty", self.last()["text"])
+        self.assertFalse(self.last()["unsure"])
+        self.b.answer("It won't let me send money", "beneficiary not allowed", .48, .1)  # nobody named
+        self.assertTrue(self.last()["unsure"])
+        self.b.answer("It won't let me send money to Kabir", "beneficiary not allowed", .2, .1)  # too unsure
+        self.assertTrue(self.last()["unsure"])
+
     def test_rupees(self):
         self.assertEqual([rupees(x) for x in (12345600, 10000000, 50)], ["₹1,23,456", "₹1,00,000", "₹0.50"])
 

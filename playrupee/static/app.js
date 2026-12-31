@@ -13,7 +13,7 @@ const VOID = new Set(["failed", "declined", "cancelled", "refunded", "reversed"]
 // Something a customer might type after each kind of trouble. The model still has to read it.
 const TRY = {
   "send:pending": p => `${p.party.split(" ")[0]} still hasn't got the money I sent`,
-  "send:failed": p => `Why didn't my transfer to ${p.party.split(" ")[0]} work?`,
+  "send:failed": p => `My transfer to ${p.party.split(" ")[0]} failed`,
   "send:declined": p => `It won't let me send money to ${p.party.split(" ")[0]}`,
   "shop:dup": p => `${p.party} took my money two times`,
   "shop:pending": p => `My card payment at ${p.party.replace(" (abroad)", "")} still says pending`,
@@ -25,7 +25,7 @@ const TRY = {
   "topup:failed": () => "My top up didn't work",
   "topup:reversed": () => "My top up was there and now it's gone",
 };
-const ALWAYS = ["I think someone copied my card", "Why was there a fee on my cash withdrawal?", "I forgot my PIN and now it's blocked"];
+const ALWAYS = ["Someone has copied my card details", "Why was there a fee on my cash withdrawal?", "I forgot my PIN and now it's blocked"];
 
 // Where the Python server is. Empty means the same address as this page (laptop, phone app).
 // On Vercel, config.js sets it to the tunnel address of the computer running the model.
@@ -289,7 +289,7 @@ function ticks(hit, waiting) {
   return el("div", { className: "ticks" + (waiting ? " wait" : ""), "aria-hidden": "true" },
     ...labels().map((l, i) => { const t = el("i", { className: l === hit ? "hit" : "" }); t.style.setProperty("--i", i); return t; }));
 }
-const percent = m => m.sure == null ? "" : `, ${Math.min(99, Math.round(m.sure * 100))}% sure`;
+const percent = m => m.sure == null ? "" : `, ${Math.min(99, Math.floor(m.sure * 100))}% sure`;
 function showTalk() {
   $("talk").replaceChildren(...state.messages.map(m => {
     if (m.role === "you") return el("p", { className: "you", textContent: m.text });

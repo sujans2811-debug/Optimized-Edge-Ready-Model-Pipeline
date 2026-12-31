@@ -69,7 +69,7 @@ Each payment has `kind`, `party`, `amount`, `fee`, `status` (done, pending, fail
 
 - The model is a classifier. Never ask it to write text, and never add a chat model. Replies come from `intents.py`.
 - Don't change the prompt in `config.py` or the request settings in `server.py` (temperature 0, the grammar that forces one of the 77 labels, `cache_prompt: False`). The measured accuracy depends on them: about 88% on the test set.
-- Readings below 50% confidence (`SURE` in bank.py) get "I'm not sure" with no buttons. Keep that behaviour; it stops off-topic messages from getting banking answers.
+- Readings below 50% confidence (`SURE` in bank.py) get "I'm not sure" with no buttons, unless the person names a payment that really has that problem and the reading is at least 30% (`SURE_WITH_PAYMENT`). Keep that behaviour; it stops off-topic messages from getting banking answers.
 - Money is whole paise everywhere. Show it with Indian grouping (₹1,23,456), as `rupees()` in app.js and bank.py do.
 - Escape everything the visitor types. app.js builds the page with `textContent` and DOM nodes, never `innerHTML`, for anything that isn't a fixed number. The only `innerHTML` uses are the rosette and wave SVGs, built from numbers.
 - The page must work with no internet on the laptop and in the Android app: no CDNs, no external fonts, no analytics. Put new assets in `playrupee/static/` and reference them from the site root (`/name.ext`). If you add a file, also add it to `STATIC` in server.py, or the laptop and Android versions won't serve it.

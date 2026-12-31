@@ -33,10 +33,13 @@
         <p class="stamp" id="stamp" aria-hidden="true"></p>
       </div>
       <div class="fate">
-        <fieldset>
-          <legend>What should happen to it?</legend>
-          <div id="outcomes"></div>
-        </fieldset>
+        <div>
+          <fieldset id="choices" hidden>
+            <legend>What should happen to it?</legend>
+            <div id="outcomes"></div>
+          </fieldset>
+          <label class="manual"><input type="checkbox" id="manual"> Choose what happens myself</label>
+        </div>
         <button class="go" id="paybtn" type="submit"></button>
       </div>
       <p class="say" id="payerr" role="alert"></p>

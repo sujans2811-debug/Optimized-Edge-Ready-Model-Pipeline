@@ -43,6 +43,19 @@ const SESSION = (() => {
 let setup, state, kind = "send", outcome = "ok", busy = false;
 const partyFor = {};
 
+// ---------- automatic outcomes: problems turn up at random, for any kind of payment
+// A payment after a problem goes through, and there are never more than two good ones in a row.
+let run = { good: 0, last: "" };
+try { run = JSON.parse(localStorage.getItem("playrupee-run")) || run; } catch {}
+function saveRun(next) { run = next; try { localStorage.setItem("playrupee-run", JSON.stringify(next)); } catch {} }
+function autoOutcome() {
+  if (run.good < 1 || (run.good < 2 && Math.random() < .4)) return "ok";
+  const bad = setup.outcomes[kind].filter(o => o !== "ok" && o !== run.last);
+  return bad[Math.floor(Math.random() * bad.length)];
+}
+function setManual(on) { $("manual").checked = on; $("choices").hidden = !on; }
+$("manual").addEventListener("change", e => setManual(e.target.checked));
+
 // ---------- small helpers
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
@@ -155,16 +168,17 @@ function showComposer() {
   radios($("outcomes"), "outcome", setup.outcomes[kind].map(o => [o, OUTCOME[o]]), outcome, v => { outcome = v; });
   drawNote();
 }
+const payLabel = () => amount() ? `${KIND[kind].verb} ₹${amount().toLocaleString("en-IN")}` : KIND[kind].verb;
 function drawNote() {
   const n = amount();
   $("words").textContent = n ? inWords(n) : "Type an amount";
-  $("paybtn").textContent = n ? `${KIND[kind].verb} ₹${n.toLocaleString("en-IN")}` : KIND[kind].verb;
+  $("paybtn").textContent = busy ? "Processing…" : payLabel();
   $("seal").replaceChildren(rosette({ kind, party: $("party").value, amount: n * 100 }, true));
   $("note").classList.remove("printing");
   $("stamp").classList.remove("on");
   $("payerr").textContent = "";
 }
-function choose(k, o = "ok") { kind = k; outcome = o; showComposer(); }
+function choose(k, o = "ok") { kind = k; outcome = o; if (o !== "ok") setManual(true); showComposer(); }
 
 $("amount").addEventListener("input", e => {
   const box = e.target, right = box.value.length - box.selectionEnd;
@@ -180,8 +194,14 @@ $("payform").addEventListener("submit", async e => {
   if (busy) return;
   busy = $("paybtn").disabled = true;
   $("payerr").textContent = "";
+  const manual = $("manual").checked, result = manual ? outcome : autoOutcome();
+  $("paybtn").textContent = "Processing…";
+  $("stamp").classList.remove("on");
   try {
-    const s = await api("/api/pay", { kind, party: $("party").value, amount: amount() * 100, outcome });
+    // A short wait, as a real payment would have.
+    const [s] = await Promise.all([api("/api/pay", { kind, party: $("party").value, amount: amount() * 100, outcome: result }),
+      new Promise(done => setTimeout(done, 900))]);
+    if (!manual) saveRun(result === "ok" ? { good: run.good + 1, last: run.last } : { good: 0, last: result });
     const p = s.payments.find(x => x.id === s.paid);
     show(s, p.id);
     $("seal").replaceChildren(rosette(p, true, p.status));
@@ -191,7 +211,11 @@ $("payform").addEventListener("submit", async e => {
     $("stamp").classList.add("on");
     $("live").textContent = `${word}. ${rupees(p.amount)}, ${p.party}. ${p.reason}`;
     if (p.reason) $("payerr").textContent = `${STATUS[p.status]}: ${p.reason}.`;
+    if (p.status !== "done" || /\b(dup|short)\b/.test(p.tags)) {
+      $("payerr").append(" ", el("button", { type: "button", className: "plain", textContent: "Ask for help", on: askForHelp }));
+    }
   } catch (err) { $("payerr").textContent = err.message; }
+  $("paybtn").textContent = payLabel();
   busy = $("paybtn").disabled = false;
 });
 
@@ -228,6 +252,21 @@ function show(s, fresh) {
   showTalk();
   showTries();
   showWall();
+  showScore();
+}
+const modelLine = () => {
+  const name = setup.model.replace(/\.gguf$/, "");
+  return API ? `Read by ${name} on the owner's computer.` : `Read on this device by ${name}. Works offline.`;
+};
+function showScore() {
+  if (!setup) return;
+  const read = state.messages.filter(m => m.intent);
+  let text = modelLine();
+  if (read.length) {
+    const average = read.reduce((sum, m) => sum + m.seconds, 0) / read.length;
+    text += ` ${read.length} ${read.length === 1 ? "message" : "messages"} read, ${average.toFixed(1)}\u00a0s on average, ${read.filter(m => !m.unsure).length} with enough confidence to answer.`;
+  }
+  $("modelline").textContent = text;
 }
 function row(p, fresh) {
   const plus = p.kind === "topup" || p.kind === "in";
@@ -235,6 +274,7 @@ function row(p, fresh) {
   if (p.tags.includes("dup")) parts.push("second charge");
   if (p.tags.includes("short")) parts.push("machine paid out less");
   if (p.reason) parts.push(p.reason);
+  if (["refunded", "cancelled"].includes(p.status) || /\b(retried|claimed)\b/.test(p.tags)) parts.push("✓ Resolved");
   const li = el("li", { className: "row" + (fresh ? " fresh" : ""), "data-kind": p.kind },
     el("div", { className: "chip" }, rosette(p, false, p.status)),
     el("div", {}, el("strong", { textContent: p.party }),
@@ -270,6 +310,7 @@ function showTalk() {
 function showTries() {
   const asked = new Set(state.messages.filter(m => m.role === "you").map(m => m.text)), out = [];
   for (const p of state.payments) {
+    if (p.tags.split(" ").includes("retried")) continue;
     const tag = ["dup", "short", "swallowed"].find(t => p.tags.split(" ").includes(t));
     const f = TRY[`${p.kind}:${tag || p.status}`];
     if (f && !out.includes(f(p))) out.push(f(p));
@@ -291,6 +332,17 @@ function showWall() {
 }
 
 // ---------- asking for help
+let glow;
+function askForHelp() {
+  go("desk");
+  const desk = document.querySelector(".desk");
+  desk.scrollIntoView({ block: "nearest" });
+  $("question").focus({ preventScroll: true });
+  // A steady ring round the whole panel for 2 seconds. It doesn't move, so it suits reduced motion too.
+  Object.assign(desk.style, { outline: "6px solid var(--mark)", outlineOffset: "-6px", boxShadow: "0 0 28px 8px var(--mark)" });
+  clearTimeout(glow);
+  glow = setTimeout(() => { desk.style.outline = desk.style.outlineOffset = desk.style.boxShadow = ""; }, 2000);
+}
 async function ask(text) {
   text = text.trim();
   if (busy) return;
@@ -321,14 +373,14 @@ $("reset").addEventListener("click", () => $("sure").showModal());
 $("sure").addEventListener("close", async () => {
   if ($("sure").returnValue !== "yes") return;
   $("sure").returnValue = "";
-  try { show(await api("/api/reset", {})); drawNote(); } catch (err) { $("payerr").textContent = err.message; }
+  try { show(await api("/api/reset", {})); saveRun({ good: 0, last: "" }); drawNote(); } catch (err) { $("payerr").textContent = err.message; }
 });
 
 (async () => {
   try {
     drawWaves();
     setup = await api("/api/setup");
-    $("modelline").textContent = `Read on this device by ${setup.model.replace(/\.gguf$/, "")}. Works offline.`;
+    $("modelline").textContent = modelLine();
     radios($("kinds"), "kind", Object.keys(KIND).map(k => [k, KIND[k].name]), kind, v => choose(v));
     showComposer();
     show(await api("/api/state"));
